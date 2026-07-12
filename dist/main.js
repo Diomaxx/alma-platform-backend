@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const common_1 = require("@nestjs/common");
 const core_1 = require("@nestjs/core");
 const config_1 = require("@nestjs/config");
+const swagger_1 = require("@nestjs/swagger");
 const app_module_1 = require("./app.module");
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule);
@@ -19,7 +20,15 @@ async function bootstrap() {
         transform: true,
         forbidNonWhitelisted: true,
     }));
+    const swaggerConfig = new swagger_1.DocumentBuilder()
+        .setTitle('ALMA Platform API')
+        .setDescription('API del backend ALMA (migración Firebase → Postgres)')
+        .setVersion('0.1')
+        .addBearerAuth()
+        .build();
+    swagger_1.SwaggerModule.setup('api/docs', app, swagger_1.SwaggerModule.createDocument(app, swaggerConfig));
+    app.enableShutdownHooks();
     await app.listen(port);
 }
-bootstrap();
+void bootstrap();
 //# sourceMappingURL=main.js.map

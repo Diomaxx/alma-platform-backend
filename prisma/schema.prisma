@@ -1,22 +1,668 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
 
+enum tipo_contacto {
+  productor
+  proveedor
+  tienda
+  asociacion
+  restaurante
+}
+
+enum rol_usuario {
+  user
+  admin
+}
+
+enum estado_calendario {
+  no_disponible
+  comienza
+  en_temporada
+  ultimos_dias
+}
+
+enum estado_publicacion {
+  pendiente
+  aprobado
+  rechazado
+}
+
+enum tipo_intercambio {
+  raw_material
+  servicios
+}
+
+enum accion_intercambio {
+  proponer_trato
+  enviar_consulta
+}
+
+enum rol_productor_intercambio {
+  vendedor_verificado
+  socio_estrategico
+}
+
+enum categoria_receta {
+  salada
+  dulce
+  coctel
+  base
+}
+
+enum estado_intercambio {
+  en_temporada
+  disponible
+}
+
+enum estado_disponibilidad_producto {
+  disponible
+  en_temporada
+  bajo_pedido
+  agotado
+  consultar
+}
+
+enum accion_disponibilidad_producto {
+  enviar_consulta
+  proponer_trato
+  ver_contacto
+}
+
+enum categoria_actividad {
+  productor
+  asociacion
+  tienda
+  proveedor
+  restaurante
+  sistema
+}
+
+model CategoriaProducto {
+  id            Int           @id @default(autoincrement())
+  nombre        String        @unique
+  activo        Boolean       @default(true)
+  orden         Int           @default(0)
+  created_at    DateTime      @default(now())
+  updated_at    DateTime      @updatedAt
+  productos     Producto[]
+  intercambios  Intercambio[]
+  suscripciones Suscripcion[]
+
+  @@map("categorias_producto")
+}
+
+model CategoriaPropuesta {
+  id             BigInt             @id @default(autoincrement())
+  nombre         String
+  estado         estado_publicacion @default(pendiente)
+  propuesta_por  String?
+  created_at     DateTime           @default(now())
+  updated_at     DateTime           @updatedAt
+  propuesta_user User?              @relation("CategoriaPropuestaUsuario", fields: [propuesta_por], references: [id], onDelete: SetNull)
+  publicaciones  Publicacion[]
+
+  @@map("categorias_propuestas")
+}
+
+model UsoGastronomico {
+  id         Int                       @id @default(autoincrement())
+  nombre     String                    @unique
+  activo     Boolean                   @default(true)
+  orden      Int                       @default(0)
+  created_at DateTime                  @default(now())
+  updated_at DateTime                  @updatedAt
+  productos  ProductoUsoGastronomico[]
+
+  @@map("usos_gastronomicos")
+}
+
+model Tag {
+  id         Int       @id @default(autoincrement())
+  nombre     String    @unique
+  activo     Boolean   @default(true)
+  orden      Int       @default(0)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  menus      MenuTag[]
+
+  @@map("tags")
+}
+
+model UsoPerfil {
+  id         Int             @id @default(autoincrement())
+  nombre     String          @unique
+  activo     Boolean         @default(true)
+  orden      Int             @default(0)
+  created_at DateTime        @default(now())
+  updated_at DateTime        @updatedAt
+  users      UserUsoPerfil[]
+
+  @@map("usos_perfil")
+}
+
+model Ubicacion {
+  id            Int           @id @default(autoincrement())
+  nombre        String
+  provincia     String?
+  departamento  String        @default("Santa Cruz")
+  created_at    DateTime      @default(now())
+  updated_at    DateTime      @updatedAt
+  contactos     Contacto[]
+  publicaciones Publicacion[]
+  intercambios  Intercambio[]
+
+  @@unique([nombre, provincia, departamento])
+  @@map("ubicaciones")
+}
+
+model CategoriaMenu {
+  id         Int      @id @default(autoincrement())
+  nombre     String   @unique
+  activo     Boolean  @default(true)
+  orden      Int      @default(0)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  menus      Menu[]
+
+  @@map("categorias_menu")
+}
+
+model Contacto {
+  id                 BigInt             @id @default(autoincrement())
+  tipo               tipo_contacto
+  nombre             String
+  organizacion       String?
+  email              String?
+  telefono           String?
+  direccion          String?
+  ubicacion_id       Int?
+  descripcion        String?
+  verificado         Boolean            @default(false)
+  created_at         DateTime           @default(now())
+  updated_at         DateTime           @updatedAt
+  deleted_at         DateTime?
+  ubicacion          Ubicacion?         @relation(fields: [ubicacion_id], references: [id], onDelete: SetNull)
+  users              User[]
+  publicaciones      Publicacion[]      @relation("PublicacionAutorContacto")
+  intercambios       Intercambio[]
+  menus              Menu[]
+  contacto_productos ContactoProducto[]
+  actividades        Actividad[]
+
+  @@index([ubicacion_id])
+  @@map("contactos")
+}
+
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                      String               @id
+  email                   String               @unique
+  nombre                  String?
+  telefono                String?
+  role                    rol_usuario          @default(user)
+  contacto_id             BigInt?              @unique
+  acepta_editorial        Boolean              @default(false)
+  acepta_revision_publica Boolean              @default(false)
+  acepta_veracidad        Boolean              @default(false)
+  compartir_contacto      Boolean              @default(false)
+  contactar_fan           Boolean              @default(false)
+  created_at              DateTime             @default(now())
+  updated_at              DateTime             @updatedAt
+  contacto                Contacto?            @relation(fields: [contacto_id], references: [id], onDelete: SetNull)
+  usos_perfil             UserUsoPerfil[]
+  producer_profile        ProducerProfile?
+  gastronomic_profile     GastronomicProfile?
+  categorias_propuestas   CategoriaPropuesta[] @relation("CategoriaPropuestaUsuario")
+  publicaciones_revisadas Publicacion[]        @relation("PublicacionRevisadaPor")
+  intercambios_creados    Intercambio[]
+  suscripciones           Suscripcion[]
+  notificaciones          Notificacion[]
+  actividades_autor       Actividad[]
+
+  @@index([contacto_id])
+  @@map("users")
+}
+
+model ProducerProfile {
+  user_id                  String   @id
+  actor_type               String
+  contact_name             String
+  community                String?
+  message                  String?
+  selected_product_keys    String[] @default([])
+  truth_confirmed          Boolean  @default(false)
+  fan_contact_authorized   Boolean  @default(false)
+  public_review_authorized Boolean  @default(false)
+  editorial_authorized     Boolean  @default(false)
+  share_contact_authorized Boolean  @default(false)
+  created_at               DateTime @default(now())
+  updated_at               DateTime @updatedAt
+  user                     User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("producer_profiles")
+}
+
+model GastronomicProfile {
+  user_id                String   @id
+  actor_type             String
+  contact_name           String
+  restaurant_name        String?
+  city                   String?
+  selected_product_keys  String[] @default([])
+  cuisine_types          String[] @default([])
+  product_categories     String[] @default([])
+  communication_channels String[] @default([])
+  alert_types            String[] @default([])
+  created_at             DateTime @default(now())
+  updated_at             DateTime @updatedAt
+  user                   User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("gastronomic_profiles")
+}
+
+model Producto {
+  id                  BigInt                    @id @default(autoincrement())
+  slug                String?                   @unique
+  nombre              String
+  nombre_cientifico   String?
+  categoria_id        Int?
+  descripcion         String?
+  descripcion_esencia String?
+  imagen_url          String?
+  temporada_resumen   String?
+  mensaje_temporada   String?
+  created_at          DateTime                  @default(now())
+  updated_at          DateTime                  @updatedAt
+  deleted_at          DateTime?
+  categoria           CategoriaProducto?        @relation(fields: [categoria_id], references: [id], onDelete: SetNull)
+  calendario          ProductoCalendario[]
+  propiedades         ProductoPropiedad[]
+  usos_gastronomicos  ProductoUsoGastronomico[]
+  contactos           ContactoProducto[]
+  publicaciones       Publicacion[]
+  recetas             RecetaInsumo[]
+  suscripciones       Suscripcion[]
+  notificaciones      Notificacion[]
+  actividades         Actividad[]
+  star_menus          Menu[]                    @relation("MenuIngredienteEstrella")
+
+  @@index([categoria_id])
+  @@map("productos")
+}
+
+model ProductoCalendario {
+  producto_id BigInt
+  mes         Int
+  estado      estado_calendario
+  producto    Producto          @relation(fields: [producto_id], references: [id], onDelete: Cascade)
+
+  @@id([producto_id, mes])
+  @@index([mes])
+  @@map("producto_calendario")
+}
+
+model ProductoPropiedad {
+  id          BigInt   @id @default(autoincrement())
+  producto_id BigInt
+  texto       String
+  orden       Int      @default(0)
+  producto    Producto @relation(fields: [producto_id], references: [id], onDelete: Cascade)
+
+  @@index([producto_id])
+  @@map("producto_propiedades")
+}
+
+model ProductoUsoGastronomico {
+  producto_id BigInt
+  uso_id      Int
+  producto    Producto        @relation(fields: [producto_id], references: [id], onDelete: Cascade)
+  uso         UsoGastronomico @relation(fields: [uso_id], references: [id], onDelete: Cascade)
+
+  @@id([producto_id, uso_id])
+  @@map("producto_usos_gastronomicos")
+}
+
+model ContactoProducto {
+  id               BigInt                           @id @default(autoincrement())
+  contacto_id      BigInt
+  producto_id      BigInt
+  created_at       DateTime                         @default(now())
+  updated_at       DateTime                         @updatedAt
+  deleted_at       DateTime?
+  contacto         Contacto                         @relation(fields: [contacto_id], references: [id], onDelete: Cascade)
+  producto         Producto                         @relation(fields: [producto_id], references: [id], onDelete: Cascade)
+  disponibilidades ContactoProductoDisponibilidad[]
+
+  @@unique([contacto_id, producto_id])
+  @@index([producto_id])
+  @@map("contacto_productos")
+}
+
+model ContactoProductoDisponibilidad {
+  id                   BigInt                         @id @default(autoincrement())
+  contacto_producto_id BigInt
+  estado               estado_disponibilidad_producto
+  accion               accion_disponibilidad_producto
+  detalle              String?
+  mes_inicio           Int?
+  mes_fin              Int?
+  orden                Int                            @default(0)
+  created_at           DateTime                       @default(now())
+  updated_at           DateTime                       @updatedAt
+  contacto_producto    ContactoProducto               @relation(fields: [contacto_producto_id], references: [id], onDelete: Cascade)
+
+  @@index([contacto_producto_id])
+  @@map("contacto_producto_disponibilidades")
+}
+
+model Publicacion {
+  id                     BigInt              @id @default(autoincrement())
+  autor_contacto_id      BigInt?
+  producto_id            BigInt?
+  categoria_propuesta_id BigInt?
+  estado                 estado_publicacion  @default(pendiente)
+  titulo                 String
+  descripcion            String?
+  imagen_url             String?
+  ubicacion_id           Int?
+  fecha_publicacion      DateTime?           @db.Date
+  revisado_por           String?
+  fecha_revision         DateTime?           @db.Timestamp(6)
+  created_at             DateTime            @default(now())
+  updated_at             DateTime            @updatedAt
+  deleted_at             DateTime?
+  autor_contacto         Contacto?           @relation("PublicacionAutorContacto", fields: [autor_contacto_id], references: [id], onDelete: SetNull)
+  producto               Producto?           @relation(fields: [producto_id], references: [id], onDelete: SetNull)
+  categoria_propuesta    CategoriaPropuesta? @relation(fields: [categoria_propuesta_id], references: [id], onDelete: SetNull)
+  ubicacion              Ubicacion?          @relation(fields: [ubicacion_id], references: [id], onDelete: SetNull)
+  revisado_por_user      User?               @relation("PublicacionRevisadaPor", fields: [revisado_por], references: [id], onDelete: SetNull)
+  ciclos                 PublicacionCiclo[]
+  notificaciones         Notificacion[]
+  actividades            Actividad[]
+
+  @@index([autor_contacto_id])
+  @@index([producto_id])
+  @@index([categoria_propuesta_id])
+  @@index([ubicacion_id])
+  @@index([revisado_por])
+  @@map("publicaciones")
+}
+
+model PublicacionCiclo {
+  id             BigInt      @id @default(autoincrement())
+  publicacion_id BigInt
+  mes_inicio     Int
+  mes_fin        Int
+  orden          Int         @default(0)
+  publicacion    Publicacion @relation(fields: [publicacion_id], references: [id], onDelete: Cascade)
+
+  @@index([publicacion_id])
+  @@map("publicacion_ciclos")
+}
+
+model Intercambio {
+  id                 BigInt                     @id @default(autoincrement())
+  contacto_id        BigInt
+  creado_por_user_id String?
+  titulo             String
+  tipo               tipo_intercambio
+  categoria_id       Int?
+  busca              String?
+  accion             accion_intercambio
+  estado             estado_intercambio
+  rol_productor      rol_productor_intercambio?
+  precio_min         Decimal?                   @db.Decimal(10, 2)
+  precio_max         Decimal?                   @db.Decimal(10, 2)
+  unidad_precio      String?
+  imagen_url         String?
+  ubicacion_id       Int?
+  raw_payload        Json?
+  created_at         DateTime                   @default(now())
+  updated_at         DateTime                   @updatedAt
+  deleted_at         DateTime?
+  contacto           Contacto                   @relation(fields: [contacto_id], references: [id], onDelete: Cascade)
+  creado_por_user    User?                      @relation(fields: [creado_por_user_id], references: [id], onDelete: SetNull)
+  categoria          CategoriaProducto?         @relation(fields: [categoria_id], references: [id], onDelete: SetNull)
+  ubicacion          Ubicacion?                 @relation(fields: [ubicacion_id], references: [id], onDelete: SetNull)
+
+  @@index([contacto_id])
+  @@index([creado_por_user_id])
+  @@index([categoria_id])
+  @@index([ubicacion_id])
+  @@map("intercambios")
+}
+
+model Menu {
+  id                  BigInt              @id @default(autoincrement())
+  restaurante_id      BigInt
+  chef_nombre         String?
+  titulo              String
+  tagline             String?
+  summary             String?
+  narrative           String?
+  cover_image         String?
+  categoria_id        Int?
+  featured            Boolean             @default(false)
+  star_ingrediente_id BigInt?
+  star_image          String?
+  quote               String?
+  eyebrow             String?
+  concepts            String[]            @default([])
+  farm_to_table_pct   Int?
+  traceability_note   String?
+  ciclo_temporada     String?
+  created_at          DateTime            @default(now())
+  updated_at          DateTime            @updatedAt
+  deleted_at          DateTime?
+  restaurante         Contacto            @relation(fields: [restaurante_id], references: [id], onDelete: Cascade)
+  categoria           CategoriaMenu?      @relation(fields: [categoria_id], references: [id], onDelete: SetNull)
+  star_ingrediente    Producto?           @relation("MenuIngredienteEstrella", fields: [star_ingrediente_id], references: [id], onDelete: SetNull)
+  tags                MenuTag[]
+  courses             MenuCourse[]
+  creaciones_firma    MenuCreacionFirma[]
+
+  @@index([restaurante_id])
+  @@index([categoria_id])
+  @@index([star_ingrediente_id])
+  @@map("menus")
+}
+
+model MenuTag {
+  menu_id BigInt
+  tag_id  Int
+  menu    Menu   @relation(fields: [menu_id], references: [id], onDelete: Cascade)
+  tag     Tag    @relation(fields: [tag_id], references: [id], onDelete: Cascade)
+
+  @@id([menu_id, tag_id])
+  @@map("menu_tags")
+}
+
+model MenuCourse {
+  id      BigInt      @id @default(autoincrement())
+  menu_id BigInt
+  titulo  String
+  orden   Int         @default(0)
+  menu    Menu        @relation(fields: [menu_id], references: [id], onDelete: Cascade)
+  platos  MenuPlato[]
+
+  @@index([menu_id])
+  @@map("menu_courses")
+}
+
+model MenuPlato {
+  id          BigInt     @id @default(autoincrement())
+  curso_id    BigInt
+  nombre      String
+  descripcion String?
+  orden       Int        @default(0)
+  curso       MenuCourse @relation(fields: [curso_id], references: [id], onDelete: Cascade)
+
+  @@index([curso_id])
+  @@map("menu_platos")
+}
+
+model MenuCreacionFirma {
+  id          BigInt   @id @default(autoincrement())
+  menu_id     BigInt
+  nombre      String
+  descripcion String?
+  origen      String?
+  precio      Decimal? @db.Decimal(10, 2)
+  imagen_url  String?
+  orden       Int      @default(0)
+  menu        Menu     @relation(fields: [menu_id], references: [id], onDelete: Cascade)
+
+  @@index([menu_id])
+  @@map("menu_creaciones_firma")
+}
+
+model Receta {
+  id         BigInt           @id @default(autoincrement())
+  nombre     String
+  categoria  categoria_receta
+  contexto   String?
+  imagen_url String?
+  created_at DateTime         @default(now())
+  updated_at DateTime         @updatedAt
+  deleted_at DateTime?
+  autores    RecetaAutor[]
+  secciones  RecetaSeccion[]
+  insumos    RecetaInsumo[]
+
+  @@map("recetas")
+}
+
+model RecetaAutor {
+  id        BigInt @id @default(autoincrement())
+  receta_id BigInt
+  nombre    String
+  orden     Int    @default(0)
+  receta    Receta @relation(fields: [receta_id], references: [id], onDelete: Cascade)
+
+  @@index([receta_id])
+  @@map("receta_autores")
+}
+
+model RecetaSeccion {
+  id           BigInt              @id @default(autoincrement())
+  receta_id    BigInt
+  nombre       String?
+  orden        Int                 @default(0)
+  receta       Receta              @relation(fields: [receta_id], references: [id], onDelete: Cascade)
+  ingredientes RecetaIngrediente[]
+  pasos        RecetaPaso[]
+
+  @@index([receta_id])
+  @@map("receta_secciones")
+}
+
+model RecetaIngrediente {
+  id         BigInt        @id @default(autoincrement())
+  seccion_id BigInt
+  texto      String
+  orden      Int           @default(0)
+  seccion    RecetaSeccion @relation(fields: [seccion_id], references: [id], onDelete: Cascade)
+
+  @@index([seccion_id])
+  @@map("receta_ingredientes")
+}
+
+model RecetaPaso {
+  id         BigInt        @id @default(autoincrement())
+  seccion_id BigInt
+  texto      String
+  orden      Int           @default(0)
+  seccion    RecetaSeccion @relation(fields: [seccion_id], references: [id], onDelete: Cascade)
+
+  @@index([seccion_id])
+  @@map("receta_pasos")
+}
+
+model RecetaInsumo {
+  receta_id   BigInt
+  producto_id BigInt
+  receta      Receta   @relation(fields: [receta_id], references: [id], onDelete: Cascade)
+  producto    Producto @relation(fields: [producto_id], references: [id], onDelete: Cascade)
+
+  @@id([receta_id, producto_id])
+  @@map("receta_insumos")
+}
+
+model Suscripcion {
+  id             BigInt             @id @default(autoincrement())
+  user_id        String
+  producto_id    BigInt?
+  categoria_id   Int?
+  created_at     DateTime           @default(now())
+  user           User               @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  producto       Producto?          @relation(fields: [producto_id], references: [id], onDelete: SetNull)
+  categoria      CategoriaProducto? @relation(fields: [categoria_id], references: [id], onDelete: SetNull)
+  notificaciones Notificacion[]
+
+  @@index([user_id])
+  @@index([producto_id])
+  @@index([categoria_id])
+  @@map("suscripciones")
+}
+
+model Notificacion {
+  id             BigInt       @id @default(autoincrement())
+  user_id        String
+  suscripcion_id BigInt?
+  publicacion_id BigInt?
+  producto_id    BigInt?
+  mensaje        String
+  leida          Boolean      @default(false)
+  created_at     DateTime     @default(now())
+  user           User         @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  suscripcion    Suscripcion? @relation(fields: [suscripcion_id], references: [id], onDelete: SetNull)
+  publicacion    Publicacion? @relation(fields: [publicacion_id], references: [id], onDelete: SetNull)
+  producto       Producto?    @relation(fields: [producto_id], references: [id], onDelete: SetNull)
+
+  @@index([user_id])
+  @@index([suscripcion_id])
+  @@index([publicacion_id])
+  @@index([producto_id])
+  @@map("notificaciones")
+}
+
+model Actividad {
+  id             BigInt              @id @default(autoincrement())
+  accion         String
+  categoria      categoria_actividad @default(sistema)
+  autor_user_id  String?
+  autor_nombre   String?
+  titulo         String
+  descripcion    String?
+  publicacion_id BigInt?
+  contacto_id    BigInt?
+  producto_id    BigInt?
+  fecha          DateTime            @default(now()) @db.Timestamp(6)
+  autor_user     User?               @relation(fields: [autor_user_id], references: [id], onDelete: SetNull)
+  publicacion    Publicacion?        @relation(fields: [publicacion_id], references: [id], onDelete: SetNull)
+  contacto       Contacto?           @relation(fields: [contacto_id], references: [id], onDelete: SetNull)
+  producto       Producto?           @relation(fields: [producto_id], references: [id], onDelete: SetNull)
+
+  @@index([autor_user_id])
+  @@index([publicacion_id])
+  @@index([contacto_id])
+  @@index([producto_id])
+  @@index([fecha])
+  @@map("actividad")
+}
+
+model UserUsoPerfil {
+  user_id String
+  uso_id  Int
+  user    User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  uso     UsoPerfil @relation(fields: [uso_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, uso_id])
+  @@map("user_usos_perfil")
 }

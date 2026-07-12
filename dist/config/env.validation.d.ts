@@ -9,6 +9,7 @@ declare class EnvironmentVariables {
     SUPABASE_JWT_AUDIENCE?: string;
     FRONTEND_URL?: string;
     PORT?: number;
+    ADMIN_EMAILS?: string;
 }
 export declare function validate(config: Record<string, unknown>): EnvironmentVariables;
 export {};

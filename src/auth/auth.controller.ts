@@ -1,12 +1,15 @@
-import { Controller, Get, UseGuards } from '@nestjs/common';
+import { Controller, Get } from '@nestjs/common';
 import { CurrentUser } from './decorators/current-user.decorator';
-import { SupabaseAuthGuard } from './guards/supabase-auth.guard';
 import type { AuthenticatedUser } from './types/authenticated-request.type';
 
 @Controller('auth')
 export class AuthController {
+  /**
+   * Usuario autenticado. `user` son los claims del token; `dbUser` es el
+   * registro sincronizado en la tabla `users` (incluye `role`, fuente de
+   * verdad para el front — ej. mostrar el panel admin).
+   */
   @Get('me')
-  @UseGuards(SupabaseAuthGuard)
   getMe(@CurrentUser() user: AuthenticatedUser) {
     return {
       user,

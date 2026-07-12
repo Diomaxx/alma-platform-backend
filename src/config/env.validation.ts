@@ -1,5 +1,11 @@
 import { plainToInstance } from 'class-transformer';
-import { IsNumber, IsOptional, IsString, IsUrl, validateSync } from 'class-validator';
+import {
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsUrl,
+  validateSync,
+} from 'class-validator';
 
 class EnvironmentVariables {
   @IsString()
@@ -43,6 +49,11 @@ class EnvironmentVariables {
   @IsOptional()
   @IsNumber()
   PORT?: number;
+
+  /** Emails (CSV) que se promueven a admin al autenticarse por primera vez. */
+  @IsOptional()
+  @IsString()
+  ADMIN_EMAILS?: string;
 }
 
 export function validate(config: Record<string, unknown>) {

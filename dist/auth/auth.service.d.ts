@@ -1,5 +1,5 @@
 import { ConfigService } from '@nestjs/config';
-import type { AuthenticatedUser } from './types/authenticated-request.type';
+import type { TokenUser } from './types/authenticated-request.type';
 export declare class AuthService {
     private readonly configService;
     private readonly supabaseUrl;
@@ -8,7 +8,7 @@ export declare class AuthService {
     private joseModulePromise?;
     private jwks?;
     constructor(configService: ConfigService);
-    verifyAccessToken(token: string): Promise<AuthenticatedUser>;
+    verifyAccessToken(token: string): Promise<TokenUser>;
     private getJoseModule;
     private getJwks;
     private mapPayloadToUser;

@@ -1,6 +1,6 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { AuthenticatedUser } from './types/authenticated-request.type';
+import type { TokenUser } from './types/authenticated-request.type';
 
 type JoseModule = typeof import('jose');
 type RemoteJwkSet = ReturnType<JoseModule['createRemoteJWKSet']>;
@@ -19,7 +19,7 @@ export class AuthService {
     this.audience = this.configService.get<string>('SUPABASE_JWT_AUDIENCE');
   }
 
-  async verifyAccessToken(token: string): Promise<AuthenticatedUser> {
+  async verifyAccessToken(token: string): Promise<TokenUser> {
     try {
       const jose = await this.getJoseModule();
       const jwks = await this.getJwks();
@@ -28,9 +28,11 @@ export class AuthService {
         : { issuer: this.issuer };
 
       const { payload } = await jose.jwtVerify(token, jwks, options);
-      return this.mapPayloadToUser(payload as Record<string, unknown>);
+      return this.mapPayloadToUser(payload);
     } catch {
-      throw new UnauthorizedException('Invalid or expired Supabase access token');
+      throw new UnauthorizedException(
+        'Invalid or expired Supabase access token',
+      );
     }
   }
 
@@ -52,7 +54,7 @@ export class AuthService {
     return this.jwks;
   }
 
-  private mapPayloadToUser(payload: Record<string, unknown>): AuthenticatedUser {
+  private mapPayloadToUser(payload: Record<string, unknown>): TokenUser {
     const sub = payload.sub;
 
     if (typeof sub !== 'string' || sub.length === 0) {
@@ -64,7 +66,9 @@ export class AuthService {
       email: this.asOptionalString(payload.email),
       role: this.asOptionalString(payload.role),
       aud: Array.isArray(payload.aud)
-        ? payload.aud.filter((value): value is string => typeof value === 'string')
+        ? payload.aud.filter(
+            (value): value is string => typeof value === 'string',
+          )
         : this.asOptionalString(payload.aud),
       appMetadata: this.asRecord(payload.app_metadata),
       userMetadata: this.asRecord(payload.user_metadata),

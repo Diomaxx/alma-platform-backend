@@ -23,6 +23,7 @@ class EnvironmentVariables {
     SUPABASE_JWT_AUDIENCE;
     FRONTEND_URL;
     PORT;
+    ADMIN_EMAILS;
 }
 __decorate([
     (0, class_validator_1.IsString)(),
@@ -76,6 +77,11 @@ __decorate([
     (0, class_validator_1.IsNumber)(),
     __metadata("design:type", Number)
 ], EnvironmentVariables.prototype, "PORT", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], EnvironmentVariables.prototype, "ADMIN_EMAILS", void 0);
 function validate(config) {
     const validatedConfig = (0, class_transformer_1.plainToInstance)(EnvironmentVariables, config, {
         enableImplicitConversion: true,

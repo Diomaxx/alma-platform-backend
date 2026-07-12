@@ -15,7 +15,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AuthController = void 0;
 const common_1 = require("@nestjs/common");
 const current_user_decorator_1 = require("./decorators/current-user.decorator");
-const supabase_auth_guard_1 = require("./guards/supabase-auth.guard");
 let AuthController = class AuthController {
     getMe(user) {
         return {
@@ -26,7 +25,6 @@ let AuthController = class AuthController {
 exports.AuthController = AuthController;
 __decorate([
     (0, common_1.Get)('me'),
-    (0, common_1.UseGuards)(supabase_auth_guard_1.SupabaseAuthGuard),
     __param(0, (0, current_user_decorator_1.CurrentUser)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
