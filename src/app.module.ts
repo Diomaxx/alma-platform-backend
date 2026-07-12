@@ -7,9 +7,11 @@ import { SupabaseAuthGuard } from './auth/guards/supabase-auth.guard';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { RolesGuard } from './common/guards/roles.guard';
 import { SerializeInterceptor } from './common/interceptors/serialize.interceptor';
+import { CatalogosModule } from './catalogos/catalogos.module';
 import { validate } from './config/env.validation';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
+import { ProductosModule } from './productos/productos.module';
 import { UsersModule } from './users/users.module';
 
 @Module({
@@ -23,6 +25,8 @@ import { UsersModule } from './users/users.module';
     UsersModule,
     DatabaseModule,
     HealthModule,
+    ProductosModule,
+    CatalogosModule,
   ],
   controllers: [AppController],
   providers: [

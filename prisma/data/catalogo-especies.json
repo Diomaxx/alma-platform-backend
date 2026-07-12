@@ -1,0 +1,673 @@
+{
+  "especies": [
+    {
+      "id": "1",
+      "nombre": "Almendra Chiquitana",
+      "nombreCientifico": "Dipteryx alata",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213475/Almendra_chiquitana_kg5rsi.jpg",
+      "categoria": "Nuez / Semilla",
+      "temporada": "Próximamente",
+      "descripcion": "La almendra chiquitana es un fruto silvestre recolectado de forma sostenible por comunidades locales del bosque seco chiquitano. Es valorada por su alto contenido nutricional y su versatilidad en la gastronomía.",
+      "esencia": "La Almendra Chiquitana (*Dipteryx alata*) es el tesoro dorado de la Chiquitanía. Conocida por su perfil nutricional excepcional y su sabor tostado profundo, es el pilar de la economía sostenible local.",
+      "propiedades": [
+        "Alta en Proteína (26%)",
+        "Energía Sostenible",
+        "100% Recolección Silvestre"
+      ],
+      "usosGastronomicos": [
+        "Repostería fina",
+        "Aceite prensado en frío",
+        "Snacks tostados"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Julio a Septiembre",
+        "meses": [
+          { "mes": "MAY", "estado": "no-disponible" },
+          { "mes": "JUN", "estado": "comienza" },
+          { "mes": "JUL", "estado": "en-temporada" },
+          { "mes": "AGO", "estado": "en-temporada" },
+          { "mes": "SEP", "estado": "en-temporada" },
+          { "mes": "OCT", "estado": "ultimos-dias" }
+        ],
+        "mensaje": "La gran cosecha se aproxima. Reserva con anticipación para asegurar tu lote."
+      },
+      "disponibilidad": [
+        {
+          "productor": "Asociación Lomerío",
+          "estado": "LOTES EN ACOPIO (SECO)",
+          "accion": "Contactar",
+          "icon": "store"
+        },
+        {
+          "productor": "Recolectores de Roboré",
+          "estado": "PRÓXIMA COSECHA EN JULIO",
+          "accion": "Reservar",
+          "icon": "hourglass"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "nombre": "Asaí",
+      "nombreCientifico": "Euterpe precatoria",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213499/Asai_f38yr1.jpg",
+      "categoria": "Fruta",
+      "temporada": "En temporada",
+      "descripcion": "El Asaí es un superalimento originario de la región amazónica y chiquitana, conocido por sus potentes propiedades antioxidantes. Se recolecta de palmeras silvestres en las riberas de los ríos.",
+      "esencia": "El Asaí chiquitano crece en las riberas de los ríos, brindando un intenso color morado y una explosión de antioxidantes. Es un símbolo de vitalidad para las comunidades recolectoras.",
+      "propiedades": [
+        "Alto en Antioxidantes",
+        "Fuente de Hierro",
+        "Energía Natural"
+      ],
+      "usosGastronomicos": [
+        "Bowls energéticos",
+        "Jugos",
+        "Helados artesanales",
+        "Postres saludables"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Enero a Octubre",
+        "meses": [
+          { "mes": "MAR", "estado": "en-temporada" },
+          { "mes": "ABR", "estado": "en-temporada" },
+          { "mes": "MAY", "estado": "en-temporada" },
+          { "mes": "JUN", "estado": "en-temporada" },
+          { "mes": "JUL", "estado": "en-temporada" },
+          { "mes": "AGO", "estado": "en-temporada" }
+        ],
+        "mensaje": "Estamos en plena temporada de recolección a orillas de los ríos."
+      },
+      "disponibilidad": [
+        {
+          "productor": "Comunidad Indígena Sirionó",
+          "estado": "PULPA CONGELADA DISPONIBLE",
+          "accion": "Contactar",
+          "icon": "store"
+        },
+        {
+          "productor": "Cooperativa San Ignacio",
+          "estado": "RECOLECCIÓN SEMANAL",
+          "accion": "Contactar",
+          "icon": "store"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "nombre": "Motacú",
+      "nombreCientifico": "Attalea phalerata",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213261/Motacu_wamj6a.jpg",
+      "categoria": "Aceite / Fruta",
+      "temporada": "En temporada",
+      "descripcion": "El motacú es una palmera emblemática del bosque chiquitano. Su fruto se aprovecha de forma integral: la pulpa es comestible y de la almendra se extrae un aceite muy valorado en cocina y cosmética.",
+      "esencia": "El Motacú (*Attalea phalerata*) es la palmera que nunca descansa. Generosa todo el año, regala pulpa rica en betacarotenos y un aceite dorado usado por generaciones para nutrir la piel y la mesa.",
+      "propiedades": [
+        "Rico en Vitamina A",
+        "Aceite de uso culinario y cosmético",
+        "Palma de aprovechamiento integral"
+      ],
+      "usosGastronomicos": [
+        "Frituras",
+        "Aderezos",
+        "Pulpa fresca",
+        "Refrescos tradicionales"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Todo el año",
+        "meses": [
+          { "mes": "MAY", "estado": "en-temporada" },
+          { "mes": "JUN", "estado": "en-temporada" },
+          { "mes": "JUL", "estado": "en-temporada" },
+          { "mes": "AGO", "estado": "en-temporada" },
+          { "mes": "SEP", "estado": "en-temporada" },
+          { "mes": "OCT", "estado": "en-temporada" }
+        ],
+        "mensaje": "Disponible durante todo el año gracias a la fructificación continua de la palmera."
+      },
+      "disponibilidad": [
+        {
+          "productor": "Comunidad Agroforestal El Motacú",
+          "estado": "ACEITE Y FRUTO DISPONIBLES",
+          "accion": "Contactar",
+          "icon": "store"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "nombre": "Totaí",
+      "nombreCientifico": "Acrocomia totai",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213190/Totai_pbqplo.jpg",
+      "categoria": "Aceite / Fruta",
+      "temporada": "En temporada",
+      "descripcion": "Palmera espinosa de amplia distribución en la Chiquitanía. Su fruto de pulpa amarilla y oleosa se usa para refrescos, harinas y aceites, y la almendra interior es comestible.",
+      "esencia": "El Totaí (*Acrocomia totai*) tiñe de amarillo el monte chiquitano. Su pulpa cremosa y su almendra encierran un aceite vegetal apreciado, fruto de un árbol resistente y profundamente local.",
+      "propiedades": [
+        "Pulpa rica en betacarotenos",
+        "Fuente de aceite vegetal",
+        "Aprovechamiento integral del fruto"
+      ],
+      "usosGastronomicos": [
+        "Refrescos",
+        "Dulces tradicionales",
+        "Harinas",
+        "Aceite de cocina"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Mayo a Enero",
+        "meses": [
+          { "mes": "MAY", "estado": "comienza" },
+          { "mes": "JUN", "estado": "en-temporada" },
+          { "mes": "JUL", "estado": "en-temporada" },
+          { "mes": "AGO", "estado": "en-temporada" },
+          { "mes": "SEP", "estado": "en-temporada" },
+          { "mes": "OCT", "estado": "en-temporada" }
+        ],
+        "mensaje": "Comienza la temporada de totaí en el monte chiquitano."
+      },
+      "disponibilidad": [
+        {
+          "productor": "Asociación Lomerío",
+          "estado": "FRUTO FRESCO DISPONIBLE",
+          "accion": "Contactar",
+          "icon": "store"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "nombre": "Yuca",
+      "nombreCientifico": "Manihot esculenta",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780212998/Yuca_xmukfd.jpg",
+      "categoria": "Raíz",
+      "temporada": "En temporada",
+      "descripcion": "Base fundamental de la alimentación en la región, la yuca cultivada en la Chiquitanía destaca por su textura y sabor.",
+      "esencia": "La raíz que sostiene a la cultura chiquitana. Versátil, noble y de textura inigualable, es el pan de cada día que conecta la tierra con la mesa familiar.",
+      "propiedades": [
+        "Carbohidrato Libre de Gluten",
+        "Alta Versatilidad",
+        "Base Alimentaria Local"
+      ],
+      "usosGastronomicos": [
+        "Horneados (cuñapé, pan de arroz)",
+        "Frita",
+        "Hervida",
+        "Base de chicha"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Todo el año",
+        "meses": [
+          { "mes": "MAY", "estado": "en-temporada" },
+          { "mes": "JUN", "estado": "en-temporada" },
+          { "mes": "JUL", "estado": "en-temporada" },
+          { "mes": "AGO", "estado": "en-temporada" },
+          { "mes": "SEP", "estado": "en-temporada" },
+          { "mes": "OCT", "estado": "en-temporada" }
+        ],
+        "mensaje": "Disponible durante todo el año gracias al cultivo constante de las familias productoras."
+      },
+      "disponibilidad": [
+        {
+          "productor": "Comunidad El Porvenir",
+          "estado": "COSECHA SEMANAL DISPONIBLE",
+          "accion": "Contactar",
+          "icon": "store"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "nombre": "Paja Cedrón",
+      "nombreCientifico": "Cymbopogon citratus",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213026/Paja_cedron_v85oef.jpg",
+      "categoria": "Infusión",
+      "temporada": "En temporada",
+      "descripcion": "Hierba aromática de amplio uso tradicional para infusiones relajantes y digestivas, cultivada localmente de forma agroecológica.",
+      "esencia": "Con su inconfundible aroma a limón, la paja cedrón es el alma de las tardes chiquitanas. Un digestivo natural que reconforta el cuerpo y el espíritu.",
+      "propiedades": [
+        "Digestivo Natural",
+        "Aroma Cítrico Intenso",
+        "Cultivo Familiar"
+      ],
+      "usosGastronomicos": [
+        "Infusiones calientes",
+        "Refrescos fríos",
+        "Aromatizar postres",
+        "Caldos ligeros"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Todo el año",
+        "meses": [
+          { "mes": "MAY", "estado": "en-temporada" },
+          { "mes": "JUN", "estado": "en-temporada" },
+          { "mes": "JUL", "estado": "en-temporada" },
+          { "mes": "AGO", "estado": "en-temporada" },
+          { "mes": "SEP", "estado": "en-temporada" },
+          { "mes": "OCT", "estado": "en-temporada" }
+        ],
+        "mensaje": "Disponible todo el año; los manojos se cortan frescos según el pedido."
+      },
+      "disponibilidad": [
+        {
+          "productor": "Huerta Mingatierra",
+          "estado": "MANOJOS FRESCOS DISPONIBLES",
+          "accion": "Contactar",
+          "icon": "store"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "nombre": "Miel",
+      "nombreCientifico": "Apis mellifera",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213236/Miel_hxmlkb.jpg",
+      "categoria": "Miel",
+      "temporada": "Próximamente",
+      "descripcion": "Miel producida por colmenas de la Chiquitanía a partir de la floración del bosque seco. Cosechada de forma artesanal por apicultores y asociaciones locales.",
+      "esencia": "Oro líquido de la Chiquitanía. La floración del bosque seco se transforma en una miel de carácter intenso y aroma floral, fruto del trabajo paciente de las familias apicultoras.",
+      "propiedades": [
+        "Endulzante Natural",
+        "Aporte Energético",
+        "Producción Apícola Local"
+      ],
+      "usosGastronomicos": [
+        "Endulzante natural",
+        "Infusiones",
+        "Aderezos gourmet",
+        "Repostería"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Octubre-Noviembre y Febrero-Marzo",
+        "meses": [
+          { "mes": "JUN", "estado": "no-disponible" },
+          { "mes": "JUL", "estado": "no-disponible" },
+          { "mes": "AGO", "estado": "no-disponible" },
+          { "mes": "SEP", "estado": "comienza" },
+          { "mes": "OCT", "estado": "en-temporada" },
+          { "mes": "NOV", "estado": "en-temporada" }
+        ],
+        "mensaje": "La cosecha fuerte llega con la floración de primavera. Reserva tus frascos."
+      },
+      "disponibilidad": [
+        {
+          "productor": "Mingatierra",
+          "estado": "FRASCOS DE COSECHA ANTERIOR",
+          "accion": "Contactar",
+          "icon": "store"
+        },
+        {
+          "productor": "Red de Mujeres Productoras",
+          "estado": "PRÓXIMA COSECHA EN OCTUBRE",
+          "accion": "Reservar",
+          "icon": "hourglass"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "nombre": "Castaña",
+      "nombreCientifico": "Bertholletia excelsa",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213356/Castana_unzbpi.jpg",
+      "categoria": "Nuez / Semilla",
+      "temporada": "Próximamente",
+      "descripcion": "Conocida como nuez amazónica, la castaña se recolecta de árboles silvestres y es uno de los productos forestales no maderables más importantes de la región.",
+      "esencia": "La Castaña (*Bertholletia excelsa*) cae del gigante del bosque amazónico. Cada semilla es recolectada a mano del suelo, un fruto que sostiene comunidades enteras sin talar un solo árbol.",
+      "propiedades": [
+        "Alta en Selenio",
+        "Fuente de Grasas Saludables",
+        "Recolección Silvestre Sostenible"
+      ],
+      "usosGastronomicos": [
+        "Snack",
+        "Repostería",
+        "Leche vegetal",
+        "Aceite fino"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Diciembre a Febrero",
+        "meses": [
+          { "mes": "OCT", "estado": "no-disponible" },
+          { "mes": "NOV", "estado": "comienza" },
+          { "mes": "DIC", "estado": "en-temporada" },
+          { "mes": "ENE", "estado": "en-temporada" },
+          { "mes": "FEB", "estado": "ultimos-dias" },
+          { "mes": "MAR", "estado": "no-disponible" }
+        ],
+        "mensaje": "La zafra de castaña ocurre en plena temporada de lluvias amazónicas."
+      },
+      "disponibilidad": [
+        {
+          "productor": "Cooperativa Semilla Verde",
+          "estado": "CASTAÑA SECA EN STOCK",
+          "accion": "Contactar",
+          "icon": "store"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "nombre": "Majo",
+      "nombreCientifico": "Oenocarpus bataua",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213212/Majo_fa2x2p.jpg",
+      "categoria": "Aceite / Fruta",
+      "temporada": "Próximamente",
+      "descripcion": "Palmera de fruto morado del que se elabora la tradicional 'leche de majo' y un aceite vegetal de excelente calidad, comparable al de oliva por su perfil graso.",
+      "esencia": "El Majo (*Oenocarpus bataua*) regala una bebida ancestral de color violáceo y un aceite noble rico en grasas saludables. Un fruto de palma que une nutrición y tradición.",
+      "propiedades": [
+        "Ácidos Grasos Saludables (omega-9)",
+        "Bebida Tradicional 'Leche de Majo'",
+        "Aceite de Alta Calidad"
+      ],
+      "usosGastronomicos": [
+        "Leche de majo",
+        "Helados",
+        "Postres",
+        "Aceite de cocina fina"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Septiembre a Marzo",
+        "meses": [
+          { "mes": "SEP", "estado": "comienza" },
+          { "mes": "OCT", "estado": "en-temporada" },
+          { "mes": "NOV", "estado": "en-temporada" },
+          { "mes": "DIC", "estado": "en-temporada" },
+          { "mes": "ENE", "estado": "en-temporada" },
+          { "mes": "FEB", "estado": "en-temporada" }
+        ],
+        "mensaje": "El majo madura con las primeras lluvias; su recolección inicia en septiembre."
+      },
+      "disponibilidad": []
+    },
+    {
+      "id": "10",
+      "nombre": "Pitón",
+      "nombreCientifico": "Talisia esculenta",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213104/Piton_vikgh0.jpg",
+      "categoria": "Fruta",
+      "temporada": "Finalizando",
+      "descripcion": "Fruto silvestre de cáscara verde y pulpa blanca, jugosa y dulce, parecida al longan. Muy apreciado fresco durante el verano chiquitano.",
+      "esencia": "El Pitón (*Talisia esculenta*) es el dulce capricho del verano. Bajo su cáscara firme esconde una pulpa traslúcida y refrescante que marca el final de la temporada de calor.",
+      "propiedades": [
+        "Pulpa Dulce y Jugosa",
+        "Fuente de Vitamina C",
+        "Fruto Silvestre de Verano"
+      ],
+      "usosGastronomicos": [
+        "Consumo fresco",
+        "Jugos",
+        "Mermeladas",
+        "Cócteles"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Diciembre a Mayo",
+        "meses": [
+          { "mes": "DIC", "estado": "comienza" },
+          { "mes": "ENE", "estado": "en-temporada" },
+          { "mes": "FEB", "estado": "en-temporada" },
+          { "mes": "MAR", "estado": "en-temporada" },
+          { "mes": "ABR", "estado": "en-temporada" },
+          { "mes": "MAY", "estado": "ultimos-dias" }
+        ],
+        "mensaje": "Aprovecha los últimos frutos frescos antes de que termine la temporada."
+      },
+      "disponibilidad": [
+        {
+          "productor": "Recolectores de Roboré",
+          "estado": "ÚLTIMOS LOTES DE LA TEMPORADA",
+          "accion": "Contactar",
+          "icon": "store"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "nombre": "Pesoé",
+      "nombreCientifico": "Pterodon emarginatus",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213074/Pesoe_bwytci.jpg",
+      "categoria": "Nuez / Semilla",
+      "temporada": "Próximamente",
+      "descripcion": "Semilla del árbol conocido como sucupira, valorada en la medicina tradicional. De ella se obtiene un aceite con reconocidas propiedades antiinflamatorias.",
+      "esencia": "El Pesoé (*Pterodon emarginatus*) es el remedio del bosque. Su semilla amarga guarda un aceite que las comunidades han usado por generaciones para aliviar dolencias y cuidar el cuerpo.",
+      "propiedades": [
+        "Propiedades Antiinflamatorias",
+        "Aceite Medicinal Tradicional",
+        "Uso Etnobotánico Ancestral"
+      ],
+      "usosGastronomicos": [
+        "Uso medicinal",
+        "Aceites tradicionales",
+        "Macerados"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Junio a Octubre",
+        "meses": [
+          { "mes": "MAY", "estado": "no-disponible" },
+          { "mes": "JUN", "estado": "comienza" },
+          { "mes": "JUL", "estado": "en-temporada" },
+          { "mes": "AGO", "estado": "en-temporada" },
+          { "mes": "SEP", "estado": "en-temporada" },
+          { "mes": "OCT", "estado": "ultimos-dias" }
+        ],
+        "mensaje": "La recolección de la semilla comienza con la estación seca."
+      },
+      "disponibilidad": [
+        {
+          "productor": "Cooperativa Forestal Concepción",
+          "estado": "PRÓXIMA RECOLECCIÓN EN JUNIO",
+          "accion": "Reservar",
+          "icon": "hourglass"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "nombre": "Sujo",
+      "nombreCientifico": "Sterculia apetala",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213147/Sujo_mi8fcq.jpg",
+      "categoria": "Nuez / Semilla",
+      "temporada": "Próximamente",
+      "descripcion": "Árbol cuyas semillas, una vez tostadas, son comestibles y tienen un sabor que recuerda al maní y al cacao. Recurso tradicional de recolección en el bosque chiquitano.",
+      "esencia": "El Sujo (*Sterculia apetala*) esconde en sus vainas unas semillas que, al tostarse, despiertan un sabor a maní y cacao. Un manjar silvestre que conecta con los saberes de recolección.",
+      "propiedades": [
+        "Semillas Tostadas Comestibles",
+        "Rico en Grasas y Proteínas",
+        "Sabor a Maní y Cacao"
+      ],
+      "usosGastronomicos": [
+        "Snack tostado",
+        "Sustituto del cacao",
+        "Repostería"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Julio a Octubre",
+        "meses": [
+          { "mes": "MAY", "estado": "no-disponible" },
+          { "mes": "JUN", "estado": "no-disponible" },
+          { "mes": "JUL", "estado": "comienza" },
+          { "mes": "AGO", "estado": "en-temporada" },
+          { "mes": "SEP", "estado": "en-temporada" },
+          { "mes": "OCT", "estado": "ultimos-dias" }
+        ],
+        "mensaje": "Las vainas maduran en la estación seca, lista para la recolección."
+      },
+      "disponibilidad": []
+    },
+    {
+      "id": "13",
+      "nombre": "Canelón",
+      "nombreCientifico": "Aniba canelilla",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213315/Canelon_zfvgvg.jpg",
+      "categoria": "Infusión",
+      "temporada": "Próximamente",
+      "descripcion": "Árbol aromático cuya corteza desprende un intenso aroma a canela y clavo. Se utiliza como especia y en infusiones tradicionales de la región.",
+      "esencia": "El Canelón (*Aniba canelilla*) perfuma el monte con notas de canela y clavo. Su corteza aromática es una especia silvestre que abriga las cocinas y las infusiones chiquitanas.",
+      "propiedades": [
+        "Aroma a Canela y Clavo",
+        "Corteza Aromática",
+        "Uso en Infusiones y Repostería"
+      ],
+      "usosGastronomicos": [
+        "Especia aromática",
+        "Postres",
+        "Mazamorras",
+        "Infusiones calientes"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Septiembre a Febrero",
+        "meses": [
+          { "mes": "AGO", "estado": "no-disponible" },
+          { "mes": "SEP", "estado": "comienza" },
+          { "mes": "OCT", "estado": "en-temporada" },
+          { "mes": "NOV", "estado": "en-temporada" },
+          { "mes": "DIC", "estado": "en-temporada" },
+          { "mes": "ENE", "estado": "en-temporada" }
+        ],
+        "mensaje": "La corteza se recolecta de forma sostenible en la temporada húmeda."
+      },
+      "disponibilidad": []
+    },
+    {
+      "id": "14",
+      "nombre": "Flor de Colonia",
+      "nombreCientifico": "Alpinia zerumbet",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213381/Flor_de_colonia_raz6uu.jpg",
+      "categoria": "Infusión",
+      "temporada": "Próximamente",
+      "descripcion": "Planta aromática de flores vistosas cuyas hojas y flores se usan en infusiones relajantes y como aromatizante en la cocina tradicional.",
+      "esencia": "La Flor de Colonia (*Alpinia zerumbet*) abre sus pétalos perfumados como un susurro del bosque. Sus hojas y flores se vuelven infusión que calma y aroma que enamora.",
+      "propiedades": [
+        "Infusión Relajante",
+        "Aroma Floral Intenso",
+        "Uso Medicinal Tradicional"
+      ],
+      "usosGastronomicos": [
+        "Infusiones",
+        "Aromatizar postres",
+        "Decoración comestible"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Septiembre a Abril",
+        "meses": [
+          { "mes": "SEP", "estado": "comienza" },
+          { "mes": "OCT", "estado": "en-temporada" },
+          { "mes": "NOV", "estado": "en-temporada" },
+          { "mes": "DIC", "estado": "en-temporada" },
+          { "mes": "ENE", "estado": "en-temporada" },
+          { "mes": "FEB", "estado": "en-temporada" }
+        ],
+        "mensaje": "Florece con la temporada de lluvias, regalando su aroma característico."
+      },
+      "disponibilidad": []
+    },
+    {
+      "id": "15",
+      "nombre": "Albahaca Silvestre",
+      "nombreCientifico": "Ocimum basilicum",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213442/Albahaca_silvestre_d4lppi.jpg",
+      "categoria": "Infusión",
+      "temporada": "Próximamente",
+      "descripcion": "Hierba aromática de uso culinario y medicinal, cultivada de forma agroecológica por familias de la región. De aroma fresco e intenso.",
+      "esencia": "La Albahaca Silvestre (*Ocimum basilicum*) llena los huertos chiquitanos de un perfume fresco e inconfundible. Hierba humilde y generosa que realza cada plato y cada infusión.",
+      "propiedades": [
+        "Aromática Culinaria",
+        "Propiedades Digestivas",
+        "Cultivo Agroecológico Familiar"
+      ],
+      "usosGastronomicos": [
+        "Salsas",
+        "Ensaladas",
+        "Marinados",
+        "Infusiones aromáticas"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Octubre a Febrero",
+        "meses": [
+          { "mes": "SEP", "estado": "no-disponible" },
+          { "mes": "OCT", "estado": "comienza" },
+          { "mes": "NOV", "estado": "en-temporada" },
+          { "mes": "DIC", "estado": "en-temporada" },
+          { "mes": "ENE", "estado": "en-temporada" },
+          { "mes": "FEB", "estado": "ultimos-dias" }
+        ],
+        "mensaje": "Rebrota con fuerza en la temporada cálida y lluviosa."
+      },
+      "disponibilidad": [
+        {
+          "productor": "Huerta Mingatierra",
+          "estado": "DISPONIBLE BAJO PEDIDO",
+          "accion": "Contactar",
+          "icon": "store"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "nombre": "Limón Cambita",
+      "nombreCientifico": "Citrus aurantiifolia",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213404/Limon_cambita_qstmpw.jpg",
+      "categoria": "Fruta",
+      "temporada": "Próximamente",
+      "descripcion": "Cítrico criollo pequeño, de cáscara fina y acidez aromática muy intensa. Es un ingrediente esencial de la cocina y la coctelería del oriente boliviano.",
+      "esencia": "El Limón Cambita (*Citrus aurantiifolia*) es pequeño pero poderoso. Su acidez vibrante y su aroma penetrante son el toque criollo que despierta los sabores del oriente.",
+      "propiedades": [
+        "Alto en Vitamina C",
+        "Acidez Aromática Intensa",
+        "Cítrico Criollo Tradicional"
+      ],
+      "usosGastronomicos": [
+        "Jugos",
+        "Ceviches",
+        "Cócteles",
+        "Aderezos frescos"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Noviembre a Febrero",
+        "meses": [
+          { "mes": "OCT", "estado": "comienza" },
+          { "mes": "NOV", "estado": "en-temporada" },
+          { "mes": "DIC", "estado": "en-temporada" },
+          { "mes": "ENE", "estado": "en-temporada" },
+          { "mes": "FEB", "estado": "ultimos-dias" },
+          { "mes": "MAR", "estado": "no-disponible" }
+        ],
+        "mensaje": "Su mejor cosecha llega con el calor de fin de año."
+      },
+      "disponibilidad": []
+    },
+    {
+      "id": "17",
+      "nombre": "Motojobo",
+      "nombreCientifico": "Lycianthes asarifolia",
+      "imageSrc": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780213285/Motojobo_rxfkyh.jpg",
+      "categoria": "Fruta",
+      "temporada": "Próximamente",
+      "descripcion": "Pequeño fruto silvestre del sotobosque chiquitano, de sabor agridulce. Se recolecta de forma tradicional y se consume fresco o en preparaciones caseras.",
+      "esencia": "El Motojobo (*Lycianthes asarifolia*) es un secreto del sotobosque. Su pequeño fruto agridulce premia a quien conoce el monte, un sabor silvestre que pocos han probado.",
+      "propiedades": [
+        "Fruto Silvestre del Sotobosque",
+        "Sabor Agridulce Característico",
+        "Recolección Tradicional"
+      ],
+      "usosGastronomicos": [
+        "Consumo fresco",
+        "Mermeladas",
+        "Salsas caseras"
+      ],
+      "calendarioCosecha": {
+        "temporadaPrincipal": "Noviembre-Diciembre y Febrero-Marzo",
+        "meses": [
+          { "mes": "OCT", "estado": "no-disponible" },
+          { "mes": "NOV", "estado": "comienza" },
+          { "mes": "DIC", "estado": "en-temporada" },
+          { "mes": "ENE", "estado": "no-disponible" },
+          { "mes": "FEB", "estado": "en-temporada" },
+          { "mes": "MAR", "estado": "ultimos-dias" }
+        ],
+        "mensaje": "Fructifica en dos momentos del año ligados a las lluvias."
+      },
+      "disponibilidad": []
+    }
+  ],
+  "otrosRecursos": []
+}
