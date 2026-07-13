@@ -11,7 +11,9 @@ import { CatalogosModule } from './catalogos/catalogos.module';
 import { validate } from './config/env.validation';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
+import { MenusModule } from './menus/menus.module';
 import { ProductosModule } from './productos/productos.module';
+import { RecetasModule } from './recetas/recetas.module';
 import { UsersModule } from './users/users.module';
 
 @Module({
@@ -27,6 +29,8 @@ import { UsersModule } from './users/users.module';
     HealthModule,
     ProductosModule,
     CatalogosModule,
+    RecetasModule,
+    MenusModule,
   ],
   controllers: [AppController],
   providers: [

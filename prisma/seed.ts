@@ -11,7 +11,16 @@ import { PrismaClient } from '@prisma/client';
  * catalogoData.json, menus.json, intercambioData.json y el wizard de registro.
  * Idempotente: upsert por nombre único.
  */
-const prisma = new PrismaClient();
+/**
+ * El seed hace cientos de queries secuenciales; el pooler (pgbouncer,
+ * connection_limit=1) cierra la conexión a mitad de camino (P1017). Se usa la
+ * conexión directa (DIRECT_URL, puerto 5432) que es justo para esto.
+ */
+const prisma = new PrismaClient({
+  datasources: {
+    db: { url: process.env.DIRECT_URL ?? process.env.DATABASE_URL },
+  },
+});
 
 const CATEGORIAS_PRODUCTO = [
   'Nuez / Semilla',
@@ -185,6 +194,8 @@ async function main() {
   console.log(`✔ ubicaciones: ${UBICACIONES.length}`);
 
   await seedProductos();
+  await seedRecetas();
+  await seedMenus();
 }
 
 /* ── Productos (Fase 2) — desde prisma/data/catalogo-especies.json ────────
@@ -405,6 +416,306 @@ async function seedProductos() {
   console.log(
     `✔ productos: ${creados} (con calendario, propiedades, usos y disponibilidades)`,
   );
+}
+
+/* ── Recetas (Fase 3) — desde prisma/data/recetario.json ──────────────────
+ * - autores (string completo) → UNA fila en receta_autores (no se separa)
+ * - ingredientes/preparacion → receta_secciones unificadas por nombre
+ * - receta_insumos ← productos cuyo nombre aparece en los ingredientes
+ * Idempotente: matchea por nombre; hijos con estrategia replace.
+ */
+
+type RecetaMock = {
+  id: number;
+  imagen?: string;
+  nombre: string;
+  categoria: 'salada' | 'dulce' | 'coctel' | 'base';
+  autores?: string;
+  contexto?: string;
+  ingredientes: Array<{ seccion: string | null; items: string[] }>;
+  preparacion: Array<{ seccion: string | null; pasos: string[] }>;
+};
+
+function normalizarTexto(texto: string): string {
+  return texto.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+
+async function seedRecetas() {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const recetario = require('./data/recetario.json') as {
+    recetas: RecetaMock[];
+  };
+  const productos = await prisma.producto.findMany({
+    where: { deleted_at: null },
+    select: { id: true, nombre: true },
+  });
+
+  let creadas = 0;
+  for (const mock of recetario.recetas) {
+    const existente = await prisma.receta.findFirst({
+      where: { nombre: mock.nombre },
+    });
+    const receta = existente
+      ? await prisma.receta.update({
+          where: { id: existente.id },
+          data: {
+            categoria: mock.categoria,
+            contexto: mock.contexto ?? null,
+            imagen_url: mock.imagen ?? null,
+          },
+        })
+      : await prisma.receta.create({
+          data: {
+            nombre: mock.nombre,
+            categoria: mock.categoria,
+            contexto: mock.contexto ?? null,
+            imagen_url: mock.imagen ?? null,
+          },
+        });
+
+    // autores: una sola fila con el texto completo
+    await prisma.recetaAutor.deleteMany({ where: { receta_id: receta.id } });
+    if (mock.autores?.trim()) {
+      await prisma.recetaAutor.create({
+        data: { receta_id: receta.id, nombre: mock.autores.trim(), orden: 0 },
+      });
+    }
+
+    // secciones unificadas por nombre (ingredientes + preparación)
+    await prisma.recetaSeccion.deleteMany({ where: { receta_id: receta.id } });
+    const nombres = new Map<
+      string,
+      { nombre: string | null; items: string[]; pasos: string[] }
+    >();
+    const ordenSecciones: Array<{
+      nombre: string | null;
+      items: string[];
+      pasos: string[];
+    }> = [];
+    const obtener = (nombre: string | null) => {
+      const key = nombre?.trim() || '';
+      let s = nombres.get(key);
+      if (!s) {
+        s = { nombre: nombre?.trim() || null, items: [], pasos: [] };
+        nombres.set(key, s);
+        ordenSecciones.push(s);
+      }
+      return s;
+    };
+    for (const sec of mock.ingredientes ?? []) {
+      obtener(sec.seccion).items.push(...sec.items);
+    }
+    for (const sec of mock.preparacion ?? []) {
+      obtener(sec.seccion).pasos.push(...sec.pasos);
+    }
+
+    for (const [orden, sec] of ordenSecciones.entries()) {
+      await prisma.recetaSeccion.create({
+        data: {
+          receta_id: receta.id,
+          nombre: sec.nombre,
+          orden,
+          ingredientes: {
+            create: sec.items.map((texto, i) => ({ texto, orden: i })),
+          },
+          pasos: {
+            create: sec.pasos.map((texto, i) => ({ texto, orden: i })),
+          },
+        },
+      });
+    }
+
+    // insumos: productos cuyo nombre aparece en el texto de ingredientes
+    const textoIngredientes = normalizarTexto(
+      (mock.ingredientes ?? []).flatMap((s) => s.items).join(' | '),
+    );
+    const insumoIds = productos
+      .filter((p) => textoIngredientes.includes(normalizarTexto(p.nombre)))
+      .map((p) => p.id);
+    await prisma.recetaInsumo.deleteMany({ where: { receta_id: receta.id } });
+    if (insumoIds.length) {
+      await prisma.recetaInsumo.createMany({
+        data: insumoIds.map((productoId) => ({
+          receta_id: receta.id,
+          producto_id: productoId,
+        })),
+        skipDuplicates: true,
+      });
+    }
+
+    creadas++;
+  }
+  console.log(`✔ recetas: ${creadas} (con autores, secciones e insumos)`);
+}
+
+/* ── Menús (Fase 3) — desde prisma/data/menus.json ────────────────────────
+ * - restaurant (texto) → contactos tipo restaurante (match-or-create)
+ * - category/tags → catálogos por nombre
+ * - starIngredient → star_nombre (texto siempre) + FK si matchea producto
+ * - signatureCreations.price "Bs. 165" → Decimal 165
+ * - seasonalMenu.title ("Menu de Temporada") NO se persiste: es estático
+ * Idempotente: matchea por título; hijos con estrategia replace.
+ */
+
+type MenuMock = {
+  id: string;
+  title: string;
+  restaurant: string;
+  chef?: string;
+  summary?: string;
+  category?: string;
+  coverImage?: string;
+  featured?: boolean;
+  tags?: string[];
+  tagline?: string;
+  concepts?: string[];
+  narrative?: string;
+  signatureCreations?: Array<{
+    name: string;
+    price?: string;
+    description?: string;
+    origin?: string;
+    image?: string;
+  }>;
+  traceability?: { farmToTablePct?: number; cycle?: string; note?: string };
+  seasonalMenu?: {
+    eyebrow?: string;
+    starIngredient?: string;
+    starImage?: string;
+    quote?: string;
+    courses?: Array<{
+      title: string;
+      dishes: Array<{ name: string; description?: string }>;
+    }>;
+  };
+};
+
+function precioDe(texto: string | undefined): number | null {
+  if (!texto) return null;
+  // Primer número del texto, ignorando prefijos como "Bs." (cuyo punto rompía
+  // un replace ingenuo: "Bs. 195" → ".195" → 0.195).
+  const match = texto.match(/\d+(?:[.,]\d+)?/);
+  if (!match) return null;
+  const num = Number.parseFloat(match[0].replace(',', '.'));
+  return Number.isFinite(num) ? num : null;
+}
+
+async function seedMenus() {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const menus = require('./data/menus.json') as MenuMock[];
+
+  let creados = 0;
+  for (const mock of menus) {
+    const restaurante =
+      (await prisma.contacto.findFirst({
+        where: { nombre: mock.restaurant, deleted_at: null },
+      })) ??
+      (await prisma.contacto.create({
+        data: { nombre: mock.restaurant, tipo: 'restaurante' },
+      }));
+
+    const categoria = mock.category
+      ? await prisma.categoriaMenu.upsert({
+          where: { nombre: mock.category },
+          create: { nombre: mock.category },
+          update: {},
+        })
+      : null;
+
+    const starNombre = mock.seasonalMenu?.starIngredient?.trim() || null;
+    const starProducto = starNombre
+      ? await prisma.producto.findFirst({
+          where: {
+            nombre: { equals: starNombre, mode: 'insensitive' },
+            deleted_at: null,
+          },
+          select: { id: true },
+        })
+      : null;
+
+    const base = {
+      restaurante_id: restaurante.id,
+      chef_nombre: mock.chef ?? null,
+      summary: mock.summary ?? null,
+      categoria_id: categoria?.id ?? null,
+      cover_image: mock.coverImage ?? null,
+      featured: mock.featured ?? false,
+      tagline: mock.tagline ?? null,
+      concepts: mock.concepts ?? [],
+      narrative: mock.narrative ?? null,
+      farm_to_table_pct: mock.traceability?.farmToTablePct ?? null,
+      ciclo_temporada: mock.traceability?.cycle ?? null,
+      traceability_note: mock.traceability?.note ?? null,
+      eyebrow: mock.seasonalMenu?.eyebrow ?? null,
+      star_ingrediente_id: starProducto?.id ?? null,
+      star_nombre: starNombre,
+      star_image: mock.seasonalMenu?.starImage ?? null,
+      quote: mock.seasonalMenu?.quote ?? null,
+    };
+
+    const existente = await prisma.menu.findFirst({
+      where: { titulo: mock.title },
+    });
+    const menu = existente
+      ? await prisma.menu.update({
+          where: { id: existente.id },
+          data: base,
+        })
+      : await prisma.menu.create({ data: { titulo: mock.title, ...base } });
+
+    // tags
+    await prisma.menuTag.deleteMany({ where: { menu_id: menu.id } });
+    for (const nombreTag of mock.tags ?? []) {
+      const tag = await prisma.tag.upsert({
+        where: { nombre: nombreTag },
+        create: { nombre: nombreTag },
+        update: {},
+      });
+      await prisma.menuTag.create({
+        data: { menu_id: menu.id, tag_id: tag.id },
+      });
+    }
+
+    // cursos + platos
+    await prisma.menuCourse.deleteMany({ where: { menu_id: menu.id } });
+    for (const [orden, course] of (
+      mock.seasonalMenu?.courses ?? []
+    ).entries()) {
+      await prisma.menuCourse.create({
+        data: {
+          menu_id: menu.id,
+          titulo: course.title,
+          orden,
+          platos: {
+            create: course.dishes.map((dish, i) => ({
+              nombre: dish.name,
+              descripcion: dish.description ?? null,
+              orden: i,
+            })),
+          },
+        },
+      });
+    }
+
+    // creaciones de firma
+    await prisma.menuCreacionFirma.deleteMany({ where: { menu_id: menu.id } });
+    for (const [orden, creacion] of (mock.signatureCreations ?? []).entries()) {
+      await prisma.menuCreacionFirma.create({
+        data: {
+          menu_id: menu.id,
+          nombre: creacion.name,
+          precio: precioDe(creacion.price),
+          descripcion: creacion.description ?? null,
+          origen: creacion.origin ?? null,
+          imagen_url: creacion.image ?? null,
+          orden,
+        },
+      });
+    }
+
+    creados++;
+  }
+  console.log(`✔ menus: ${creados} (con tags, cursos, platos y creaciones)`);
 }
 
 main()

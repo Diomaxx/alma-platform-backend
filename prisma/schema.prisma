@@ -450,6 +450,9 @@ model Menu {
   categoria_id        Int?
   featured            Boolean             @default(false)
   star_ingrediente_id BigInt?
+  /// Nombre del ingrediente estrella tal cual se muestra (el FK solo se llena
+  /// cuando el texto matchea un producto del catálogo).
+  star_nombre         String?
   star_image          String?
   quote               String?
   eyebrow             String?

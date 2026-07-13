@@ -1,0 +1,457 @@
+[
+  {
+    "id": "menu-001",
+    "title": "Sinfonia del Bosque Seco",
+    "restaurant": "El Portal",
+    "chef": "Mateo Ribera",
+    "summary": "Menu de temporada con ingredientes nativos y tecnicas de autor.",
+    "category": "Gastronomia de Autor",
+    "coverImage": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80",
+    "featured": true,
+    "tags": ["Almendra Chiquitana", "Miel Melipona", "Sujo"],
+    "updatedAt": "2026-05-29T16:20:00.000Z",
+    "tagline": "Gastronomia sostenible arraigada en la profunda herencia biologica de los bosques de Bolivia.",
+    "concepts": ["Comida Tipica", "Pasteleria de Autor", "Ingredientes Silvestres", "Km 0"],
+    "narrative": "En El Portal, cada estacion dicta nuestro movimiento. Inspirados por la vasta biodiversidad de los bosques de Bolivia y las tecnicas de recoleccion ancestrales, creamos una fusion de sabores bolivianos tradicionales con tecnicas modernas de vanguardia. El elemento central de nuestra identidad culinaria es la Almendra Chiquitana, nuestro ingrediente forestal mas caracteristico, tejido en el tejido sensorial de cada plato.",
+    "signatureCreations": [
+      {
+        "name": "Floracion de Nectar del Bosque",
+        "price": "Bs. 165",
+        "description": "Miel silvestre infusionada de las tierras altas de San Ignacio, servida sobre un crumble de almendras secadas al sol.",
+        "origin": "Bajo Paragua",
+        "image": "https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Rio y Dosel del Bosque",
+        "price": "Bs. 210",
+        "description": "Trucha de rio sellada a fuego lento, encostrada con aceite de palma 'Cusi' ahumado y aromaticas nativas del bosque.",
+        "origin": "Guarayos Bajo",
+        "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Sinfonia de Tuberculos y Raices",
+        "price": "Bs. 95",
+        "description": "Una degustacion vertical de tuberculos silvestres cosechados durante las primeras lluvias, terminada con una reduccion de madera carbonizada.",
+        "origin": "Lomerio Alto",
+        "image": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "traceability": {
+      "farmToTablePct": 100,
+      "cycle": "Ciclo Octubre - Temporada de Cosecha Silvestre",
+      "note": "Procedencia certificada de comunidades Chiquitanas."
+    },
+    "seasonalMenu": {
+      "eyebrow": "Cosecha de Octubre",
+      "title": "Menu de Temporada",
+      "starIngredient": "Almendra Chiquitana",
+      "starImage": "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=1200&q=80",
+      "quote": "El sabor del bosque vive en cada bocado.",
+      "courses": [
+        {
+          "title": "Entradas",
+          "dishes": [
+            {
+              "name": "Carpaccio de Hongos Silvestres",
+              "description": "Hongos de Lomerio, brotes de selva y aceite de almendra prensado en frio."
+            },
+            {
+              "name": "Sopa de Motacu Ahumado",
+              "description": "Fruto de Motacu recolectado a mano, infusion de maderas nobles y plantas vegetales."
+            }
+          ]
+        },
+        {
+          "title": "Fuertes",
+          "dishes": [
+            {
+              "name": "Trucha en Costra de Almendra",
+              "description": "Almendra Chiquitana tostada, pure de palma amazonico y reduccion de citricos silvestres."
+            },
+            {
+              "name": "Risotto de Cusi y Raices",
+              "description": "Aceite de Cusi, variedad de tuberculos nativos y queso de autor de la region."
+            }
+          ]
+        },
+        {
+          "title": "Dulce Final",
+          "dishes": [
+            {
+              "name": "Mousse de Asai y Miel de Serebo",
+              "description": "Asai forestal, miel silvestre de abejas nativas y crocante de semillas."
+            },
+            {
+              "name": "Sorbete de Totai",
+              "description": "Fruto de Totai, frescura citrica del bosque y cristales de azucar organica."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "menu-002",
+    "title": "Esencia Amazonica",
+    "restaurant": "Raices",
+    "chef": "Lucia Flores",
+    "summary": "Recorrido de sabores del sotobosque con foco en recoleccion sostenible.",
+    "category": "Saberes Ancestrales",
+    "coverImage": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1200&q=80",
+    "featured": false,
+    "tags": ["Asai", "Copoazu"],
+    "updatedAt": "2026-05-30T09:15:00.000Z",
+    "tagline": "Un recorrido sensorial por el sotobosque, guiado por los saberes de las comunidades recolectoras.",
+    "concepts": ["Saberes Ancestrales", "Recoleccion Sostenible", "Ingredientes Silvestres", "Km 0"],
+    "narrative": "Raices nace de la escucha. Cada plato es un dialogo con las familias recolectoras que conocen el pulso del sotobosque amazonico. Trabajamos el Asai y el Copoazu en su punto exacto de maduracion, respetando los tiempos del bosque y la sabiduria ancestral que define cuando y como cosechar sin romper el ciclo de regeneracion.",
+    "signatureCreations": [
+      {
+        "name": "Asai Profundo",
+        "price": "Bs. 120",
+        "description": "Pulpa de Asai recien batida sobre granola de yuca tostada y reduccion de copoazu.",
+        "origin": "Riberalta",
+        "image": "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Copoazu Citrico",
+        "price": "Bs. 140",
+        "description": "Crema de copoazu, acidez tropical equilibrada y crocante de cacao silvestre.",
+        "origin": "Pando Norte",
+        "image": "https://images.unsplash.com/photo-1502741224143-90386d7f8c82?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Raices del Sotobosque",
+        "price": "Bs. 105",
+        "description": "Tuberculos y brotes recolectados a mano, terminados con aceite de nuez amazonica.",
+        "origin": "Beni Bajo",
+        "image": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "traceability": {
+      "farmToTablePct": 95,
+      "cycle": "Ciclo Lluvias - Temporada Amazonica",
+      "note": "Recoleccion guiada por familias del norte amazonico."
+    },
+    "seasonalMenu": {
+      "eyebrow": "Cosecha de Lluvias",
+      "title": "Menu de Temporada",
+      "starIngredient": "Asai",
+      "starImage": "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=1200&q=80",
+      "quote": "El bosque humedo guarda el sabor mas profundo.",
+      "courses": [
+        {
+          "title": "Entradas",
+          "dishes": [
+            {
+              "name": "Ceviche de Palmito Silvestre",
+              "description": "Palmito fresco, leche de tigre amazonica y hierbas del sotobosque."
+            },
+            {
+              "name": "Tartar de Pacu",
+              "description": "Pescado de rio, citricos nativos y aceite de copoazu."
+            }
+          ]
+        },
+        {
+          "title": "Fuertes",
+          "dishes": [
+            {
+              "name": "Pacu a la Brasa",
+              "description": "Cocido en hoja de bijao, acompanado de pure de yuca y reduccion de asai."
+            },
+            {
+              "name": "Guiso de Majo",
+              "description": "Fruto de majo, charque artesanal y especias del monte amazonico."
+            }
+          ]
+        },
+        {
+          "title": "Dulce Final",
+          "dishes": [
+            {
+              "name": "Helado de Copoazu",
+              "description": "Cremosidad tropical con crocante de castana amazonica."
+            },
+            {
+              "name": "Bombon de Cacao Silvestre",
+              "description": "Cacao nativo fermentado a mano y miel de abejas sin aguijon."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "menu-003",
+    "title": "Territorio Moderno",
+    "restaurant": "Bistro del Chaco",
+    "chef": "Dario Veizaga",
+    "summary": "Cocina contemporanea con productos de los bosques de Bolivia.",
+    "category": "Concepto Bistro",
+    "coverImage": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80",
+    "featured": false,
+    "tags": ["Yuca", "Paja Cedron"],
+    "updatedAt": "2026-05-28T13:40:00.000Z",
+    "tagline": "Cocina de bistro contemporanea que reinterpreta el territorio chaqueno con mirada urbana.",
+    "concepts": ["Concepto Bistro", "Cocina Contemporanea", "Producto Local", "Km 0"],
+    "narrative": "Territorio Moderno traduce el Chaco a un lenguaje de bistro. Tomamos la Yuca y la Paja Cedron, ingredientes humildes y cotidianos, y los elevamos con tecnica precisa y emplatado contemporaneo. Una cocina honesta que celebra el producto local sin artificios, pensada para el comensal urbano que busca raices.",
+    "signatureCreations": [
+      {
+        "name": "Yuca Confitada",
+        "price": "Bs. 90",
+        "description": "Yuca cocida a baja temperatura, costra dorada y emulsion de paja cedron.",
+        "origin": "Chaco Central",
+        "image": "https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Brasa del Monte",
+        "price": "Bs. 175",
+        "description": "Cortes a la parrilla con chimichurri de hierbas nativas y rescoldo de algarrobo.",
+        "origin": "Boyuibe",
+        "image": "https://images.unsplash.com/photo-1432139509613-5c4255815697?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Infusion Cedron",
+        "price": "Bs. 70",
+        "description": "Postre frio aromatizado con paja cedron y miel local de la region chaquena.",
+        "origin": "Camiri",
+        "image": "https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "traceability": {
+      "farmToTablePct": 88,
+      "cycle": "Ciclo Seco - Temporada del Chaco",
+      "note": "Abastecimiento directo de productores chaquenos."
+    },
+    "seasonalMenu": {
+      "eyebrow": "Cosecha Chaquena",
+      "title": "Menu de Temporada",
+      "starIngredient": "Yuca",
+      "starImage": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=1200&q=80",
+      "quote": "El Chaco se cuenta en cada raiz.",
+      "courses": [
+        {
+          "title": "Entradas",
+          "dishes": [
+            {
+              "name": "Croquetas de Yuca",
+              "description": "Yuca cremosa, corazon fundente y alioli de cedron."
+            },
+            {
+              "name": "Ensalada del Monte",
+              "description": "Brotes locales, vinagreta de algarrobo y semillas tostadas."
+            }
+          ]
+        },
+        {
+          "title": "Fuertes",
+          "dishes": [
+            {
+              "name": "Costilla al Algarrobo",
+              "description": "Coccion lenta, glaseado de algarrobo y pure rustico de yuca."
+            },
+            {
+              "name": "Pollo de Campo a la Brasa",
+              "description": "Marinado en hierbas chaquenas y terminado al fuego de lena."
+            }
+          ]
+        },
+        {
+          "title": "Dulce Final",
+          "dishes": [
+            {
+              "name": "Flan de Cedron",
+              "description": "Caramelo de miel local y aroma intenso de paja cedron."
+            },
+            {
+              "name": "Tarta de Algarrobo",
+              "description": "Masa crocante, relleno de algarrobo y helado de leche de campo."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "menu-004",
+    "title": "Tesoros del Palmar",
+    "restaurant": "Chef Carla Ortiz",
+    "chef": "Carla Ortiz",
+    "summary": "Uso integral del palmito silvestre en diferentes estados de maduracion.",
+    "category": "Gastronomia de Autor",
+    "coverImage": "https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=1200&q=80",
+    "featured": false,
+    "tags": ["Palmito", "Achiote"],
+    "updatedAt": "2026-05-27T18:05:00.000Z",
+    "tagline": "Un homenaje al palmito silvestre, explorado de la raiz a la flor en su uso integral.",
+    "concepts": ["Gastronomia de Autor", "Uso Integral", "Cero Desperdicio", "Km 0"],
+    "narrative": "Tesoros del Palmar parte de una conviccion: aprovechar el palmito silvestre por completo. Desde el corazon tierno hasta las fibras externas, cada parte encuentra su lugar en el plato. El Achiote tine y perfuma nuestras creaciones, en una cocina de autor que abraza el cero desperdicio como filosofia y respeto al bosque.",
+    "signatureCreations": [
+      {
+        "name": "Corazon de Palmar",
+        "price": "Bs. 155",
+        "description": "Palmito tierno grillado, emulsion de achiote y polvo de sus propias fibras tostadas.",
+        "origin": "Yapacani",
+        "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Achiote Encendido",
+        "price": "Bs. 130",
+        "description": "Proteina marinada en achiote, reduccion ahumada y vegetales del palmar.",
+        "origin": "Buena Vista",
+        "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Fibras Doradas",
+        "price": "Bs. 85",
+        "description": "Snack crocante elaborado con las fibras externas del palmito y sal de monte.",
+        "origin": "Santa Rosa",
+        "image": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "traceability": {
+      "farmToTablePct": 92,
+      "cycle": "Ciclo Anual - Temporada del Palmar",
+      "note": "Cosecha responsable de palmares silvestres certificados."
+    },
+    "seasonalMenu": {
+      "eyebrow": "Cosecha del Palmar",
+      "title": "Menu de Temporada",
+      "starIngredient": "Palmito Silvestre",
+      "starImage": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=80",
+      "quote": "Del corazon a la fibra, nada se pierde.",
+      "courses": [
+        {
+          "title": "Entradas",
+          "dishes": [
+            {
+              "name": "Carpaccio de Palmito",
+              "description": "Laminas finas, aceite de achiote y citricos del bosque."
+            },
+            {
+              "name": "Crema de Palmar",
+              "description": "Velo cremoso de palmito y crocante de sus propias fibras."
+            }
+          ]
+        },
+        {
+          "title": "Fuertes",
+          "dishes": [
+            {
+              "name": "Palmito a la Parrilla",
+              "description": "Corazon grillado, glaseado de achiote y guarnicion de raices."
+            },
+            {
+              "name": "Guiso Tinto de Achiote",
+              "description": "Estofado profundo, color y aroma del achiote nativo."
+            }
+          ]
+        },
+        {
+          "title": "Dulce Final",
+          "dishes": [
+            {
+              "name": "Postre de Palmito Dulce",
+              "description": "Corazon confitado en almibar de miel silvestre."
+            },
+            {
+              "name": "Helado de Achiote Suave",
+              "description": "Notas terrosas equilibradas con crema de campo."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "menu-005",
+    "title": "Fuego y Territorio",
+    "restaurant": "Casona San Ignacio",
+    "chef": "Mariana Roca",
+    "summary": "Preparaciones a la brasa y notas ahumadas inspiradas en el monte.",
+    "category": "Gastronomia de Autor",
+    "coverImage": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80",
+    "featured": false,
+    "tags": ["Frutos Silvestres", "Sal de Roca"],
+    "updatedAt": "2026-05-27T10:15:00.000Z",
+    "tagline": "Una cocina de fuego vivo y humo lento que rinde tributo al monte boliviano.",
+    "concepts": ["Gastronomia de Autor", "Cocina al Fuego", "Notas Ahumadas", "Km 0"],
+    "narrative": "Fuego y Territorio gira en torno a la brasa. En la Casona San Ignacio, el fuego de lena es el corazon de la cocina: ahuma, sella y concentra. Los Frutos Silvestres aportan acidez y frescura para equilibrar la intensidad, mientras la Sal de Roca mineraliza cada bocado. Una propuesta primaria y honesta, inspirada en el monte.",
+    "signatureCreations": [
+      {
+        "name": "Brasa Ancestral",
+        "price": "Bs. 195",
+        "description": "Corte sellado al fuego de lena, costra de sal de roca y frutos silvestres encurtidos.",
+        "origin": "San Ignacio",
+        "image": "https://images.unsplash.com/photo-1432139509613-5c4255815697?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Humo del Monte",
+        "price": "Bs. 160",
+        "description": "Vegetales ahumados lentamente, reduccion de frutos del bosque y sal mineral.",
+        "origin": "Concepcion",
+        "image": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "Fruto y Ceniza",
+        "price": "Bs. 80",
+        "description": "Postre de frutos silvestres flambeados sobre crumble de ceniza vegetal.",
+        "origin": "San Miguel",
+        "image": "https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "traceability": {
+      "farmToTablePct": 90,
+      "cycle": "Ciclo Brasa - Temporada del Monte",
+      "note": "Lena y sal de roca de origen local certificado."
+    },
+    "seasonalMenu": {
+      "eyebrow": "Cosecha del Monte",
+      "title": "Menu de Temporada",
+      "starIngredient": "Frutos Silvestres",
+      "starImage": "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=1200&q=80",
+      "quote": "El fuego despierta el alma del territorio.",
+      "courses": [
+        {
+          "title": "Entradas",
+          "dishes": [
+            {
+              "name": "Provoleta al Fuego",
+              "description": "Queso de campo grillado, miel silvestre y frutos del bosque."
+            },
+            {
+              "name": "Chorizo Ahumado del Monte",
+              "description": "Embutido artesanal curado con humo de lena nativa."
+            }
+          ]
+        },
+        {
+          "title": "Fuertes",
+          "dishes": [
+            {
+              "name": "Asado de Tira a la Lena",
+              "description": "Coccion lenta sobre brasa, sal de roca y chimichurri silvestre."
+            },
+            {
+              "name": "Pescado en Costra de Sal",
+              "description": "Sellado en sal de roca, frutos citricos y hierbas del monte."
+            }
+          ]
+        },
+        {
+          "title": "Dulce Final",
+          "dishes": [
+            {
+              "name": "Frutos Flambeados",
+              "description": "Frutos silvestres al fuego con helado de crema ahumada."
+            },
+            {
+              "name": "Chocolate y Sal",
+              "description": "Ganache de cacao nativo con escamas de sal de roca."
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
