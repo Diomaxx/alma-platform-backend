@@ -369,6 +369,10 @@ model Publicacion {
   estado                 estado_publicacion  @default(pendiente)
   titulo                 String
   descripcion            String?
+  /// Categoría en texto libre que muestra/edita la UI (ej. "Frutos",
+  /// "Aceites"). No es FK: el producto/categoría propuesta va en las
+  /// relaciones; esto es solo la etiqueta editorial.
+  categoria_texto        String?
   imagen_url             String?
   ubicacion_id           Int?
   fecha_publicacion      DateTime?           @db.Date

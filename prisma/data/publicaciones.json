@@ -1,0 +1,193 @@
+[
+ {
+  "id": "1",
+  "titulo": "Asaí fresco de palmeras nativas — cosecha mayo 2026",
+  "descripcion": "Mayo es uno de los meses pico para el asaí en la región chiquitana. Recolección diaria en racimos maduros directamente de Euterpe precatoria. Disponible en fruto fresco y pulpa.",
+  "tipo": "Frutos",
+  "producto": "Asaí",
+  "organizacion": "Asociación de Productores del Bosque",
+  "estado": "pendiente",
+  "imagen": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780226177/asa%C3%AD_fresco_de_palmeras_nativas_cosecha_mayo_2026_cgvth9.jpg",
+  "autor": "Ana López",
+  "ubicacion": "San Miguel",
+  "fecha": "2026-05-27",
+  "ciclos": [
+   {
+    "inicio": "Ene",
+    "fin": "Oct"
+   }
+  ]
+ },
+ {
+  "id": "2",
+  "titulo": "Totaí en cosecha: aceite prensado en frío mayo 2026",
+  "descripcion": "El Totaí (Acrocomia totai) entra en plena temporada en mayo. Aceite extraído artesanalmente con técnicas de la comunidad Turubó. Lote pequeño, disponibilidad limitada.",
+  "tipo": "Aceites",
+  "producto": "Totaí",
+  "organizacion": "Comunidad Indígena Turubó",
+  "estado": "pendiente",
+  "imagen": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780226155/aceite_tota%C3%AD_u2xbfz.jpg",
+  "autor": "Jorge Mendoza",
+  "ubicacion": "San Ignacio de Velasco",
+  "fecha": "2026-05-26",
+  "ciclos": [
+   {
+    "inicio": "Ene"
+   },
+   {
+    "inicio": "May",
+    "fin": "Dic"
+   }
+  ]
+ },
+ {
+  "id": "3",
+  "titulo": "Pitón silvestre — última semana de cosecha mayo",
+  "descripcion": "La Talisia esculenta tiene temporada de enero a mayo. Estamos en los últimos días de cosecha. Fruto dulce y aromático, ideal para jugos artesanales y repostería.",
+  "tipo": "Frutos",
+  "producto": "Pitón",
+  "organizacion": "Asociación de Productores del Bosque",
+  "estado": "pendiente",
+  "imagen": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780226246/piton_silvestre_p5rclc.jpg",
+  "autor": "María Fernández",
+  "ubicacion": "San Ignacio de Velasco",
+  "fecha": "2026-05-25",
+  "ciclos": [
+   {
+    "inicio": "Ene",
+    "fin": "May"
+   },
+   {
+    "inicio": "Dic"
+   }
+  ]
+ },
+ {
+  "id": "4",
+  "titulo": "Motacú: frutos frescos — mayo 2026",
+  "descripcion": "El Motacú (Attalea phalerata) está disponible todo el año pero mayo ofrece la cosecha más abundante. Este lote fue recolectado en el bosque comunitario de Concepción.",
+  "tipo": "Palmera",
+  "producto": "Motacú",
+  "organizacion": "Comunidad Agroforestal El Motacú",
+  "estado": "pendiente",
+  "imagen": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780226205/motac%C3%BAfrutos_frescos_mfdxpj.jpg",
+  "autor": "Carlos Gutiérrez",
+  "ubicacion": "Concepción",
+  "fecha": "2026-05-24",
+  "ciclos": [
+   {
+    "inicio": "Ene",
+    "fin": "Dic"
+   }
+  ]
+ },
+ {
+  "id": "5",
+  "titulo": "Paja cedrón seco — cosecha de mayo, ciclo húmedo",
+  "descripcion": "Cymbopogon citratus recolectada en su punto óptimo de mayo. Hierba medicinal con propiedades digestivas y relajantes. Presentación en manojos secos de 100 g.",
+  "tipo": "Medicinales",
+  "producto": "Paja cedrón",
+  "organizacion": "Finca Agroecológica Vásquez",
+  "estado": "pendiente",
+  "imagen": "https://res.cloudinary.com/dfzi3onqf/image/upload/v1780226229/Paja_cedr%C3%B3n_seco_cosecha_de_mayo_ciclo_h%C3%BAmedo_xnsad4.jpg",
+  "autor": "Ana Luz Vásquez",
+  "ubicacion": "San Javier",
+  "fecha": "2026-05-23",
+  "ciclos": [
+   {
+    "inicio": "Ene",
+    "fin": "Dic"
+   }
+  ]
+ },
+ {
+  "id": "6",
+  "titulo": "Asaí en pulpa congelada — lote abril 2026",
+  "descripcion": "Pulpa de asaí procesada y congelada del lote de abril. Certificación orgánica vigente.",
+  "tipo": "Frutos",
+  "producto": "Asaí",
+  "organizacion": "Red de Mujeres Productoras CHIQUITANIA",
+  "estado": "aprobado",
+  "imagen": "https://picsum.photos/seed/asaiapril/600/320",
+  "autor": "Red Mujeres Chiquitania",
+  "ubicacion": "San Rafael de Velasco",
+  "fecha": "2026-04-28",
+  "ciclos": [
+   {
+    "inicio": "Ene",
+    "fin": "Oct"
+   }
+  ]
+ },
+ {
+  "id": "7",
+  "titulo": "Aceite de Copaibo medicinal",
+  "descripcion": "Aceite de copaibo extraído de árboles maduros del bosque chiquitano. Uso terapéutico comprobado.",
+  "tipo": "Medicinales",
+  "producto": "Copaibo",
+  "estado": "aprobado",
+  "imagen": "https://picsum.photos/seed/copaibo/600/320",
+  "autor": "Roberto Sánchez",
+  "ubicacion": "Lomerío",
+  "fecha": "2026-04-18"
+ },
+ {
+  "id": "8",
+  "titulo": "Motacú: artesanías y fibra natural",
+  "descripcion": "Hojas y fibra de motacú para tejido artesanal. Comunidad con certificación de comercio justo.",
+  "tipo": "Artesanías",
+  "producto": "Motacú",
+  "organizacion": "Comunidad Indígena Turubó",
+  "estado": "aprobado",
+  "imagen": "https://picsum.photos/seed/motacuart/600/320",
+  "autor": "Comunidad Turubó",
+  "ubicacion": "San Ignacio de Velasco",
+  "fecha": "2026-04-10",
+  "ciclos": [
+   {
+    "inicio": "Ene",
+    "fin": "Dic"
+   }
+  ]
+ },
+ {
+  "id": "9",
+  "titulo": "Almendra Chiquitana — oferta anticipada julio",
+  "descripcion": "Rechazado: la Almendra Chiquitana tiene temporada julio–septiembre. La publicación fue enviada fuera de temporada sin stock verificado.",
+  "tipo": "Semillas",
+  "producto": "Almendra Chiquitana",
+  "estado": "rechazado",
+  "imagen": "https://picsum.photos/seed/almendra26/600/320",
+  "autor": "Pedro Rivero",
+  "ubicacion": "Concepción",
+  "fecha": "2026-05-10",
+  "ciclos": [
+   {
+    "inicio": "Jul",
+    "fin": "Sep"
+   }
+  ]
+ },
+ {
+  "id": "10",
+  "titulo": "Miel de monte — lote sin fecha de extracción",
+  "descripcion": "Rechazado: la miel tiene temporada en febrero–marzo y octubre–noviembre. La publicación no incluía fecha de extracción ni certificado del lote.",
+  "tipo": "Miel",
+  "producto": "Miel",
+  "estado": "rechazado",
+  "imagen": "https://picsum.photos/seed/mielmont/600/320",
+  "autor": "Luis Chávez",
+  "ubicacion": "Santa Cruz",
+  "fecha": "2026-05-08",
+  "ciclos": [
+   {
+    "inicio": "Feb",
+    "fin": "Mar"
+   },
+   {
+    "inicio": "Oct",
+    "fin": "Nov"
+   }
+  ]
+ }
+]

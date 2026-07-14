@@ -8,11 +8,14 @@ import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { RolesGuard } from './common/guards/roles.guard';
 import { SerializeInterceptor } from './common/interceptors/serialize.interceptor';
 import { CatalogosModule } from './catalogos/catalogos.module';
+import { ContactosModule } from './contactos/contactos.module';
 import { validate } from './config/env.validation';
 import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
+import { IntercambiosModule } from './intercambios/intercambios.module';
 import { MenusModule } from './menus/menus.module';
 import { ProductosModule } from './productos/productos.module';
+import { PublicacionesModule } from './publicaciones/publicaciones.module';
 import { RecetasModule } from './recetas/recetas.module';
 import { UsersModule } from './users/users.module';
 
@@ -31,6 +34,9 @@ import { UsersModule } from './users/users.module';
     CatalogosModule,
     RecetasModule,
     MenusModule,
+    PublicacionesModule,
+    IntercambiosModule,
+    ContactosModule,
   ],
   controllers: [AppController],
   providers: [

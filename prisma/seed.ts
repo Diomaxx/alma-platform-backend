@@ -196,6 +196,9 @@ async function main() {
   await seedProductos();
   await seedRecetas();
   await seedMenus();
+  await seedContactos();
+  await seedPublicaciones();
+  await seedIntercambios();
 }
 
 /* ── Productos (Fase 2) — desde prisma/data/catalogo-especies.json ────────
@@ -716,6 +719,345 @@ async function seedMenus() {
     creados++;
   }
   console.log(`✔ menus: ${creados} (con tags, cursos, platos y creaciones)`);
+}
+
+/* ── Contactos (Fase 4) — desde prisma/data/contactos.json ────────────────
+ * El board admin ahora lee contactos reales (no la colección users). Los 12
+ * contactos del mock traen datos ricos; se upsertean por nombre (pueden
+ * coincidir con contactos auto-creados en fases 2-3, a los que enriquecen).
+ * `productos[]` (texto) → contacto_productos si el producto existe.
+ */
+
+type ContactoMock = {
+  id: string;
+  nombre: string;
+  tipo: 'productor' | 'asociacion' | 'tienda' | 'proveedor';
+  organizacion?: string;
+  telefono?: string;
+  email?: string;
+  ubicacion?: string;
+  direccion?: string;
+  productos?: string[];
+  descripcion?: string;
+};
+
+async function resolveUbicacionId(nombre?: string): Promise<number | null> {
+  const limpio = nombre?.trim();
+  if (!limpio) return null;
+  const existente = await prisma.ubicacion.findFirst({
+    where: { nombre: { equals: limpio, mode: 'insensitive' } },
+  });
+  if (existente) return existente.id;
+  const creada = await prisma.ubicacion.create({ data: { nombre: limpio } });
+  return creada.id;
+}
+
+/** Carga un JSON de prisma/data tipado (require: ts-node lo resuelve sync). */
+function loadData<T>(file: string): T {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require(`./data/${file}`) as T;
+}
+
+async function seedContactos() {
+  const contactos = loadData<ContactoMock[]>('contactos.json');
+  const productos = await prisma.producto.findMany({
+    where: { deleted_at: null },
+    select: { id: true, nombre: true },
+  });
+  const norm = (s: string) => normalizarTexto(s);
+
+  let n = 0;
+  for (const mock of contactos) {
+    const ubicacionId = await resolveUbicacionId(mock.ubicacion);
+    const data = {
+      tipo: mock.tipo,
+      organizacion: mock.organizacion ?? null,
+      telefono: mock.telefono ?? null,
+      email: mock.email ?? null,
+      ubicacion_id: ubicacionId,
+      direccion: mock.direccion ?? null,
+      descripcion: mock.descripcion ?? null,
+    };
+
+    const existente = await prisma.contacto.findFirst({
+      where: { nombre: mock.nombre, deleted_at: null },
+    });
+    const contacto = existente
+      ? await prisma.contacto.update({ where: { id: existente.id }, data })
+      : await prisma.contacto.create({
+          data: { nombre: mock.nombre, ...data },
+        });
+
+    // productos que ofrece → contacto_productos (solo los que existen)
+    for (const nombreProd of mock.productos ?? []) {
+      const prod = productos.find((p) => norm(p.nombre) === norm(nombreProd));
+      if (!prod) continue;
+      await prisma.contactoProducto.upsert({
+        where: {
+          contacto_id_producto_id: {
+            contacto_id: contacto.id,
+            producto_id: prod.id,
+          },
+        },
+        create: { contacto_id: contacto.id, producto_id: prod.id },
+        update: {},
+      });
+    }
+    n++;
+  }
+  console.log(`✔ contactos: ${n} (con productos vinculados)`);
+}
+
+/* ── Publicaciones (Fase 4) — desde prisma/data/publicaciones.json ────────
+ * producto (texto) → producto real o categoria_propuesta (satisface el CHECK);
+ * autor+organizacion → contacto; ubicacion → FK; tipo → categoria_texto;
+ * ciclos (meses ES) → publicacion_ciclos. Idempotente por título.
+ */
+
+type PublicacionMock = {
+  id: string;
+  titulo: string;
+  descripcion?: string;
+  tipo?: string;
+  producto?: string;
+  organizacion?: string;
+  estado: 'pendiente' | 'aprobado' | 'rechazado';
+  imagen?: string;
+  autor?: string;
+  ubicacion?: string;
+  fecha?: string;
+  ciclos?: Array<{ inicio: string; fin?: string }>;
+};
+
+const MES_ABBR_NUM: Record<string, number> = {
+  ene: 1,
+  feb: 2,
+  mar: 3,
+  abr: 4,
+  may: 5,
+  jun: 6,
+  jul: 7,
+  ago: 8,
+  sep: 9,
+  oct: 10,
+  nov: 11,
+  dic: 12,
+};
+
+function mesAbbr(abbr: string): number | null {
+  return MES_ABBR_NUM[abbr.trim().toLowerCase().slice(0, 3)] ?? null;
+}
+
+async function seedPublicaciones() {
+  const publicaciones = loadData<PublicacionMock[]>('publicaciones.json');
+
+  let n = 0;
+  for (const mock of publicaciones) {
+    // producto → producto real o categoría propuesta
+    let productoId: bigint | null = null;
+    let categoriaPropuestaId: bigint | null = null;
+    const nombreProd = mock.producto?.trim();
+    if (nombreProd) {
+      const prod = await prisma.producto.findFirst({
+        where: {
+          nombre: { equals: nombreProd, mode: 'insensitive' },
+          deleted_at: null,
+        },
+        select: { id: true },
+      });
+      if (prod) {
+        productoId = prod.id;
+      } else {
+        const cat =
+          (await prisma.categoriaPropuesta.findFirst({
+            where: { nombre: { equals: nombreProd, mode: 'insensitive' } },
+          })) ??
+          (await prisma.categoriaPropuesta.create({
+            data: { nombre: nombreProd },
+          }));
+        categoriaPropuestaId = cat.id;
+      }
+    } else {
+      const cat =
+        (await prisma.categoriaPropuesta.findFirst({
+          where: { nombre: 'Sin clasificar' },
+        })) ??
+        (await prisma.categoriaPropuesta.create({
+          data: { nombre: 'Sin clasificar' },
+        }));
+      categoriaPropuestaId = cat.id;
+    }
+
+    // autor → contacto
+    let autorId: bigint | null = null;
+    if (mock.autor?.trim()) {
+      const autor =
+        (await prisma.contacto.findFirst({
+          where: { nombre: mock.autor.trim(), deleted_at: null },
+        })) ??
+        (await prisma.contacto.create({
+          data: {
+            nombre: mock.autor.trim(),
+            tipo: 'productor',
+            organizacion: mock.organizacion ?? null,
+          },
+        }));
+      autorId = autor.id;
+    }
+
+    const ubicacionId = await resolveUbicacionId(mock.ubicacion);
+    const fecha = mock.fecha ? new Date(mock.fecha) : null;
+
+    const data = {
+      descripcion: mock.descripcion ?? null,
+      categoria_texto: mock.tipo ?? null,
+      estado: mock.estado,
+      imagen_url: mock.imagen ?? null,
+      fecha_publicacion: fecha && !Number.isNaN(fecha.getTime()) ? fecha : null,
+      autor_contacto_id: autorId,
+      ubicacion_id: ubicacionId,
+      producto_id: productoId,
+      categoria_propuesta_id: categoriaPropuestaId,
+    };
+
+    const existente = await prisma.publicacion.findFirst({
+      where: { titulo: mock.titulo },
+    });
+    const publicacion = existente
+      ? await prisma.publicacion.update({ where: { id: existente.id }, data })
+      : await prisma.publicacion.create({
+          data: { titulo: mock.titulo, ...data },
+        });
+
+    // ciclos
+    await prisma.publicacionCiclo.deleteMany({
+      where: { publicacion_id: publicacion.id },
+    });
+    const ciclos = (mock.ciclos ?? [])
+      .map((c, orden) => {
+        const inicio = mesAbbr(c.inicio);
+        const fin = c.fin ? mesAbbr(c.fin) : inicio;
+        return inicio && fin
+          ? {
+              publicacion_id: publicacion.id,
+              mes_inicio: inicio,
+              mes_fin: fin,
+              orden,
+            }
+          : null;
+      })
+      .filter((r): r is NonNullable<typeof r> => r !== null);
+    if (ciclos.length) {
+      await prisma.publicacionCiclo.createMany({ data: ciclos });
+    }
+    n++;
+  }
+  console.log(`✔ publicaciones: ${n} (con autor, producto/categoría y ciclos)`);
+}
+
+/* ── Intercambios (Fase 4) — desde prisma/data/intercambios.json ──────────
+ * productor → contacto (obligatorio); labels → enums; rango → precio_min/max;
+ * categoria/ubicacion → FKs. Idempotente por título.
+ */
+
+type IntercambioMock = {
+  id: string;
+  titulo: string;
+  tipo: 'RAW_MATERIAL' | 'SERVICIOS';
+  estado: string;
+  busca?: string;
+  rango?: string;
+  productor: string;
+  rolProductor?: string;
+  ubicacion?: string;
+  categoria?: string;
+  accion?: string;
+  imagen?: string;
+};
+
+function intercambioEnums(mock: IntercambioMock) {
+  const tipo = mock.tipo === 'SERVICIOS' ? 'servicios' : 'raw_material';
+  const estado = /temporada/i.test(mock.estado) ? 'en_temporada' : 'disponible';
+  const accion = /proponer|trato/i.test(mock.accion ?? '')
+    ? 'proponer_trato'
+    : 'enviar_consulta';
+  let rol: 'vendedor_verificado' | 'socio_estrategico' | null = null;
+  if (/socio|estrat/i.test(mock.rolProductor ?? '')) rol = 'socio_estrategico';
+  else if (/vendedor/i.test(mock.rolProductor ?? ''))
+    rol = 'vendedor_verificado';
+  return { tipo, estado, accion, rol } as const;
+}
+
+function rangoAPrecios(rango?: string) {
+  if (!rango) return { min: null, max: null, unidad: null };
+  const partes = rango.split('/');
+  const unidad = partes.slice(1).join('/').trim() || null;
+  const nums = ((partes[0] ?? '').match(/\d+(?:[.,]\d+)?/g) ?? []).map(
+    (x: string) => Number.parseFloat(x.replace(',', '.')),
+  );
+  return { min: nums[0] ?? null, max: nums[1] ?? null, unidad };
+}
+
+async function seedIntercambios() {
+  const raw = loadData<{ intercambios: IntercambioMock[] }>(
+    'intercambios.json',
+  );
+
+  let n = 0;
+  for (const mock of raw.intercambios) {
+    const contacto =
+      (await prisma.contacto.findFirst({
+        where: { nombre: mock.productor, deleted_at: null },
+      })) ??
+      (await prisma.contacto.create({
+        data: { nombre: mock.productor, tipo: 'productor' },
+      }));
+
+    let categoriaId: number | null = null;
+    if (mock.categoria?.trim()) {
+      const cat =
+        (await prisma.categoriaProducto.findFirst({
+          where: {
+            nombre: { equals: mock.categoria.trim(), mode: 'insensitive' },
+          },
+        })) ??
+        (await prisma.categoriaProducto.create({
+          data: { nombre: mock.categoria.trim() },
+        }));
+      categoriaId = cat.id;
+    }
+    const ubicacionId = await resolveUbicacionId(mock.ubicacion);
+    const { tipo, estado, accion, rol } = intercambioEnums(mock);
+    const precios = rangoAPrecios(mock.rango);
+
+    const data = {
+      tipo,
+      estado,
+      accion,
+      rol_productor: rol,
+      busca: mock.busca ?? null,
+      precio_min: precios.min,
+      precio_max: precios.max,
+      unidad_precio: precios.unidad,
+      imagen_url: mock.imagen ?? null,
+      contacto_id: contacto.id,
+      categoria_id: categoriaId,
+      ubicacion_id: ubicacionId,
+    };
+
+    const existente = await prisma.intercambio.findFirst({
+      where: { titulo: mock.titulo },
+    });
+    if (existente) {
+      await prisma.intercambio.update({ where: { id: existente.id }, data });
+    } else {
+      await prisma.intercambio.create({
+        data: { titulo: mock.titulo, ...data },
+      });
+    }
+    n++;
+  }
+  console.log(`✔ intercambios: ${n} (con contacto, precios y enums)`);
 }
 
 main()
