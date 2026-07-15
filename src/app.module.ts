@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { ActividadModule } from './actividad/actividad.module';
 import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
 import { SupabaseAuthGuard } from './auth/guards/supabase-auth.guard';
@@ -14,9 +15,12 @@ import { DatabaseModule } from './database/database.module';
 import { HealthModule } from './health/health.module';
 import { IntercambiosModule } from './intercambios/intercambios.module';
 import { MenusModule } from './menus/menus.module';
+import { NotificacionesModule } from './notificaciones/notificaciones.module';
 import { ProductosModule } from './productos/productos.module';
 import { PublicacionesModule } from './publicaciones/publicaciones.module';
 import { RecetasModule } from './recetas/recetas.module';
+import { StatsModule } from './stats/stats.module';
+import { SuscripcionesModule } from './suscripciones/suscripciones.module';
 import { UsersModule } from './users/users.module';
 
 @Module({
@@ -37,6 +41,10 @@ import { UsersModule } from './users/users.module';
     PublicacionesModule,
     IntercambiosModule,
     ContactosModule,
+    ActividadModule,
+    SuscripcionesModule,
+    NotificacionesModule,
+    StatsModule,
   ],
   controllers: [AppController],
   providers: [

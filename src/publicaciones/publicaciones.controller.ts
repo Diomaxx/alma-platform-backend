@@ -8,6 +8,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
+import { ActividadService } from '../actividad/actividad.service';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../auth/types/authenticated-request.type';
 import { Public } from '../common/decorators/public.decorator';
@@ -22,7 +23,10 @@ import { PublicacionesService } from './publicaciones.service';
 
 @Controller('publicaciones')
 export class PublicacionesController {
-  constructor(private readonly publicacionesService: PublicacionesService) {}
+  constructor(
+    private readonly publicacionesService: PublicacionesService,
+    private readonly actividad: ActividadService,
+  ) {}
 
   /** Listado (admin): soporta filtro por estado para el board de moderación. */
   @Roles('admin')
@@ -46,19 +50,52 @@ export class PublicacionesController {
 
   @Roles('admin')
   @Patch(':id')
-  update(@Param('id') id: string, @Body() dto: UpdatePublicacionDto) {
-    return this.publicacionesService.update(id, dto);
+  async update(
+    @Param('id') id: string,
+    @Body() dto: UpdatePublicacionDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    const publicacion = await this.publicacionesService.update(id, dto);
+    void this.actividad.log({
+      titulo: 'Publicación editada',
+      descripcion: `Se editó la publicación "${publicacion.titulo}".`,
+      accion: 'edicion',
+      categoria: 'productor',
+      autorUserId: user.id,
+      autorNombre: user.dbUser.nombre ?? undefined,
+      publicacionId: publicacion.id,
+    });
+    return publicacion;
   }
 
-  /** Moderación: aprobar/rechazar. Registra al revisor. */
+  /** Moderación: aprobar/rechazar. Registra al revisor + actividad + notifica. */
   @Roles('admin')
   @Patch(':id/estado')
-  setEstado(
+  async setEstado(
     @Param('id') id: string,
     @Body() dto: EstadoPublicacionDto,
     @CurrentUser() user: AuthenticatedUser,
   ) {
-    return this.publicacionesService.setEstado(id, dto.estado, user.id);
+    const publicacion = await this.publicacionesService.setEstado(
+      id,
+      dto.estado,
+      user.id,
+    );
+    if (dto.estado !== 'pendiente') {
+      const aprobada = dto.estado === 'aprobado';
+      void this.actividad.log({
+        titulo: aprobada ? 'Publicación aprobada' : 'Publicación rechazada',
+        descripcion: `Se ${aprobada ? 'aprobó' : 'rechazó'} la publicación "${
+          publicacion.titulo
+        }" de ${publicacion.autor_contacto?.nombre ?? 'autor desconocido'}.`,
+        accion: aprobada ? 'aprobacion' : 'rechazo',
+        categoria: 'productor',
+        autorUserId: user.id,
+        autorNombre: user.dbUser.nombre ?? undefined,
+        publicacionId: publicacion.id,
+      });
+    }
+    return publicacion;
   }
 
   @Roles('admin')

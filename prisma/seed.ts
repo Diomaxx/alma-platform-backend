@@ -199,6 +199,55 @@ async function main() {
   await seedContactos();
   await seedPublicaciones();
   await seedIntercambios();
+  await seedActividad();
+}
+
+/* ── Actividad (Fase 5) — desde prisma/data/actividad.json ────────────────
+ * Feed del admin. `fecha` (YYYY-MM-DD) → columna `fecha` (timestamp), con
+ * desempate por posición para preservar el orden dentro de un mismo día.
+ * Idempotente: limpia y re-inserta el set de demo (los ids del mock se
+ * descartan; son datos de ejemplo, no entidades vinculadas).
+ */
+
+type ActividadMock = {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  accion: string;
+  categoria: 'productor' | 'asociacion' | 'tienda' | 'proveedor' | 'sistema';
+  fecha: string;
+  autor?: string;
+};
+
+async function seedActividad() {
+  const actividades = loadData<ActividadMock[]>('actividad.json');
+  const total = actividades.length;
+
+  // Reemplaza solo las entradas de demo (las generadas por mutaciones reales
+  // no tienen estos títulos exactos; para el seed limpiamos las de ejemplo).
+  await prisma.actividad.deleteMany({
+    where: {
+      titulo: { in: actividades.map((a) => a.titulo) },
+      autor_nombre: 'Admin',
+    },
+  });
+
+  for (const [index, mock] of actividades.entries()) {
+    // fecha + desempate (ms) para orden estable dentro del mismo día
+    const base = new Date(`${mock.fecha}T00:00:00`);
+    const fecha = new Date(base.getTime() + (total - index) * 1000);
+    await prisma.actividad.create({
+      data: {
+        titulo: mock.titulo,
+        descripcion: mock.descripcion,
+        accion: mock.accion,
+        categoria: mock.categoria,
+        autor_nombre: mock.autor ?? 'Admin',
+        fecha,
+      },
+    });
+  }
+  console.log(`✔ actividad: ${total} entradas de demo`);
 }
 
 /* ── Productos (Fase 2) — desde prisma/data/catalogo-especies.json ────────

@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma, estado_publicacion } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service';
+import { NotificacionesService } from '../notificaciones/notificaciones.service';
 import { paginate } from '../common/dto/pagination.dto';
 import { mesAbbrANumero } from '../common/utils/meses';
 import {
@@ -26,7 +27,10 @@ type ProductoRef = {
 
 @Injectable()
 export class PublicacionesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notificaciones: NotificacionesService,
+  ) {}
 
   async list(query: ListPublicacionesDto) {
     const where: Prisma.PublicacionWhereInput = {
@@ -155,6 +159,12 @@ export class PublicacionesService {
         fecha_revision: new Date(),
       },
     });
+
+    // Al aprobar, notifica a los suscritos al producto/categoría (best-effort).
+    if (estado === 'aprobado') {
+      void this.notificaciones.notifyPublicacionAprobada(existente.id);
+    }
+
     return this.findOne(String(existente.id));
   }
 
