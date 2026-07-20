@@ -1,0 +1,20 @@
+# Postgres efímero SOLO para tests de integración/e2e.
+# Los datos viven en tmpfs (RAM): al hacer `down` NO queda nada en disco.
+# Puerto 55432 en el host para no chocar con Postgres locales (5432/5433 ya ocupados).
+services:
+  alma-test-db:
+    image: postgres:16-alpine
+    container_name: alma-test-db
+    environment:
+      POSTGRES_USER: alma
+      POSTGRES_PASSWORD: alma
+      POSTGRES_DB: alma_test
+    ports:
+      - '55432:5432'
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U alma -d alma_test']
+      interval: 2s
+      timeout: 3s
+      retries: 30

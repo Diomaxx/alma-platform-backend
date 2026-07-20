@@ -54,6 +54,15 @@ class EnvironmentVariables {
   @IsOptional()
   @IsString()
   ADMIN_EMAILS?: string;
+
+  @IsOptional()
+  @IsString()
+  NODE_ENV?: string;
+
+  /** "true" habilita el bypass de auth para E2E (jamás en producción). */
+  @IsOptional()
+  @IsString()
+  E2E_TEST_AUTH?: string;
 }
 
 export function validate(config: Record<string, unknown>) {
